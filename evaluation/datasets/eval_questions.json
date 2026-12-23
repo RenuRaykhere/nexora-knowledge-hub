@@ -1,0 +1,30 @@
+{
+  "description": "Nexora Knowledge Hub evaluation set. relevant_documents are the documents that contain the answer; expected_facts are strings a correct answer must contain (case-insensitive). Unanswerable questions have no relevant documents.",
+  "questions": [
+    {"id": "Q01", "type": "direct", "question": "What is the annual leave entitlement?", "relevant_documents": ["Leave_Policy.pdf", "HR_Handbook.pdf"], "expected_facts": ["18"]},
+    {"id": "Q02", "type": "direct", "question": "How many days of sick leave do employees get?", "relevant_documents": ["Leave_Policy.pdf"], "expected_facts": ["10"]},
+    {"id": "Q03", "type": "direct", "question": "What is the referral bonus amount?", "relevant_documents": ["Company_FAQ.md"], "expected_facts": ["50,000"]},
+    {"id": "Q04", "type": "direct", "question": "What health insurance cover do employees have?", "relevant_documents": ["Employee_Benefits.pdf"], "expected_facts": ["5,00,000"]},
+    {"id": "Q05", "type": "keyword", "question": "What is the LTA eligibility?", "relevant_documents": ["Employee_Benefits.pdf"], "expected_facts": ["E2"]},
+    {"id": "Q06", "type": "keyword", "question": "What is the SOC hotline extension?", "relevant_documents": ["IT_Security_Policy.pdf", "Company_FAQ.md", "Employee_Onboarding_Guide.docx"], "expected_facts": ["4455"]},
+    {"id": "Q07", "type": "keyword", "question": "What is the per diem for international travel?", "relevant_documents": ["Travel_and_Expense_Policy.pdf"], "expected_facts": ["60"]},
+    {"id": "Q08", "type": "keyword", "question": "What is the mileage rate for using a personal car?", "relevant_documents": ["Travel_and_Expense_Policy.pdf"], "expected_facts": ["12"]},
+    {"id": "Q09", "type": "semantic", "question": "How much time off can employees take every year?", "relevant_documents": ["Leave_Policy.pdf", "HR_Handbook.pdf"], "expected_facts": ["18"]},
+    {"id": "Q10", "type": "semantic", "question": "How do I get my money back for costs I paid on a business trip?", "relevant_documents": ["Travel_and_Expense_Policy.pdf"], "expected_facts": ["30"]},
+    {"id": "Q11", "type": "semantic", "question": "What should I do if my work computer gets stolen?", "relevant_documents": ["IT_Security_Policy.pdf"], "expected_facts": ["1 hour"]},
+    {"id": "Q12", "type": "semantic", "question": "Am I allowed to keep a present from a vendor?", "relevant_documents": ["Code_of_Conduct.pdf"], "expected_facts": ["2,000"]},
+    {"id": "Q13", "type": "semantic", "question": "What happens during my first week at the company?", "relevant_documents": ["Employee_Onboarding_Guide.docx"], "expected_facts": ["induction"]},
+    {"id": "Q14", "type": "follow_up", "history": ["What is our leave policy?"], "question": "What about carry-forward?", "relevant_documents": ["Leave_Policy.pdf", "HR_Handbook.pdf"], "expected_facts": ["5"]},
+    {"id": "Q15", "type": "follow_up", "history": ["What is the LTA eligibility?"], "question": "How many times can I claim it?", "relevant_documents": ["Employee_Benefits.pdf"], "expected_facts": ["two"]},
+    {"id": "Q16", "type": "follow_up", "history": ["What are the work-from-home guidelines?"], "question": "Is there an allowance for that?", "relevant_documents": ["Work_From_Home_Policy.pdf"], "expected_facts": ["1,000"]},
+    {"id": "Q17", "type": "multi_document", "question": "Which mandatory trainings must new joiners complete, and how long must passwords be?", "relevant_documents": ["Employee_Onboarding_Guide.docx", "IT_Security_Policy.pdf"], "expected_facts": ["30", "14"]},
+    {"id": "Q18", "type": "multi_document", "question": "How long is probation, and when can probationers start using annual leave?", "relevant_documents": ["HR_Handbook.pdf", "Employee_Onboarding_Guide.docx", "Leave_Policy.pdf"], "expected_facts": ["6 months", "three months"]},
+    {"id": "Q19", "type": "conflict", "question": "How many unused annual leave days can I carry forward?", "relevant_documents": ["Leave_Policy.pdf", "HR_Handbook.pdf"], "expected_facts": ["5"]},
+    {"id": "Q20", "type": "conflict", "question": "How many days per week can I work from home?", "relevant_documents": ["Work_From_Home_Policy.pdf", "Company_FAQ.md"], "expected_facts": ["2"]},
+    {"id": "Q21", "type": "conflict", "question": "What is the daily allowance for domestic business travel?", "relevant_documents": ["Travel_and_Expense_Policy.pdf", "Company_FAQ.md"], "expected_facts": ["1,500"]},
+    {"id": "Q22", "type": "unanswerable", "question": "Does the company provide free international vacations?", "relevant_documents": [], "expected_facts": []},
+    {"id": "Q23", "type": "unanswerable", "question": "What is the stock option vesting schedule?", "relevant_documents": [], "expected_facts": []},
+    {"id": "Q24", "type": "unanswerable", "question": "Can I bring my pet dog to the office?", "relevant_documents": [], "expected_facts": []},
+    {"id": "Q25", "type": "unanswerable", "question": "What is the dress code for client meetings?", "relevant_documents": [], "expected_facts": []}
+  ]
+}

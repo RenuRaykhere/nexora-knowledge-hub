@@ -1,0 +1,2494 @@
+{
+  "generated_at": "2026-12-21T18:32:09+00:00",
+  "k": 5,
+  "questions": 25,
+  "settings": {
+    "embedding_model": "BAAI/bge-small-en-v1.5",
+    "reranker_model": "cross-encoder/ms-marco-MiniLM-L6-v2",
+    "llm": "ollama/qwen2.5:3b",
+    "rrf_k": 60,
+    "chunk_size": 1000,
+    "chunk_overlap": 200,
+    "min_rerank_score": -5.0
+  },
+  "retrieval": [
+    {
+      "configuration": "Vector only",
+      "precision@5": 0.619,
+      "recall@5": 0.8889,
+      "mrr": 0.9762,
+      "hit_rate@5": 1.0,
+      "unanswerable_passed_gate": 1.0,
+      "mean_latency_ms": 1181.868,
+      "p95_latency_ms": 5382.4,
+      "by_type": {
+        "conflict": {
+          "hit_rate@5": 1.0,
+          "mrr": 0.8333
+        },
+        "direct": {
+          "hit_rate@5": 1.0,
+          "mrr": 1.0
+        },
+        "follow_up": {
+          "hit_rate@5": 1.0,
+          "mrr": 1.0
+        },
+        "keyword": {
+          "hit_rate@5": 1.0,
+          "mrr": 1.0
+        },
+        "multi_document": {
+          "hit_rate@5": 1.0,
+          "mrr": 1.0
+        },
+        "semantic": {
+          "hit_rate@5": 1.0,
+          "mrr": 1.0
+        }
+      }
+    },
+    {
+      "configuration": "BM25 only",
+      "precision@5": 0.4952,
+      "recall@5": 0.9365,
+      "mrr": 0.8571,
+      "hit_rate@5": 0.9524,
+      "unanswerable_passed_gate": 0.75,
+      "mean_latency_ms": 626.1,
+      "p95_latency_ms": 5347.2,
+      "by_type": {
+        "conflict": {
+          "hit_rate@5": 1.0,
+          "mrr": 1.0
+        },
+        "direct": {
+          "hit_rate@5": 1.0,
+          "mrr": 1.0
+        },
+        "follow_up": {
+          "hit_rate@5": 1.0,
+          "mrr": 1.0
+        },
+        "keyword": {
+          "hit_rate@5": 1.0,
+          "mrr": 0.8333
+        },
+        "multi_document": {
+          "hit_rate@5": 1.0,
+          "mrr": 1.0
+        },
+        "semantic": {
+          "hit_rate@5": 0.8,
+          "mrr": 0.5333
+        }
+      }
+    },
+    {
+      "configuration": "Hybrid (RRF)",
+      "precision@5": 0.5619,
+      "recall@5": 0.9127,
+      "mrr": 0.9683,
+      "hit_rate@5": 1.0,
+      "unanswerable_passed_gate": 1.0,
+      "mean_latency_ms": 661.532,
+      "p95_latency_ms": 5007.7,
+      "by_type": {
+        "conflict": {
+          "hit_rate@5": 1.0,
+          "mrr": 1.0
+        },
+        "direct": {
+          "hit_rate@5": 1.0,
+          "mrr": 1.0
+        },
+        "follow_up": {
+          "hit_rate@5": 1.0,
+          "mrr": 1.0
+        },
+        "keyword": {
+          "hit_rate@5": 1.0,
+          "mrr": 1.0
+        },
+        "multi_document": {
+          "hit_rate@5": 1.0,
+          "mrr": 1.0
+        },
+        "semantic": {
+          "hit_rate@5": 1.0,
+          "mrr": 0.8667
+        }
+      }
+    },
+    {
+      "configuration": "Hybrid + rerank",
+      "precision@5": 0.5905,
+      "recall@5": 0.9762,
+      "mrr": 1.0,
+      "hit_rate@5": 1.0,
+      "unanswerable_passed_gate": 0.0,
+      "mean_latency_ms": 1973.824,
+      "p95_latency_ms": 6529.5,
+      "by_type": {
+        "conflict": {
+          "hit_rate@5": 1.0,
+          "mrr": 1.0
+        },
+        "direct": {
+          "hit_rate@5": 1.0,
+          "mrr": 1.0
+        },
+        "follow_up": {
+          "hit_rate@5": 1.0,
+          "mrr": 1.0
+        },
+        "keyword": {
+          "hit_rate@5": 1.0,
+          "mrr": 1.0
+        },
+        "multi_document": {
+          "hit_rate@5": 1.0,
+          "mrr": 1.0
+        },
+        "semantic": {
+          "hit_rate@5": 1.0,
+          "mrr": 1.0
+        }
+      }
+    }
+  ],
+  "retrieval_details": [
+    {
+      "configuration": "Vector only",
+      "id": "Q01",
+      "type": "direct",
+      "retrieval_query": "What is the annual leave entitlement?",
+      "rewrite_method": "none",
+      "latency_ms": 59.1,
+      "top_documents": [
+        "Leave_Policy.pdf",
+        "Leave_Policy.pdf",
+        "Employee_Benefits.pdf",
+        "Leave_Policy.pdf",
+        "Leave_Policy.pdf"
+      ],
+      "context_chunks": 5,
+      "precision": 0.8,
+      "recall": 0.5,
+      "reciprocal_rank": 1.0,
+      "hit": 1.0
+    },
+    {
+      "configuration": "Vector only",
+      "id": "Q02",
+      "type": "direct",
+      "retrieval_query": "How many days of sick leave do employees get?",
+      "rewrite_method": "none",
+      "latency_ms": 61.4,
+      "top_documents": [
+        "Leave_Policy.pdf",
+        "Leave_Policy.pdf",
+        "Leave_Policy.pdf",
+        "Leave_Policy.pdf",
+        "HR_Handbook.pdf"
+      ],
+      "context_chunks": 5,
+      "precision": 0.8,
+      "recall": 1.0,
+      "reciprocal_rank": 1.0,
+      "hit": 1.0
+    },
+    {
+      "configuration": "Vector only",
+      "id": "Q03",
+      "type": "direct",
+      "retrieval_query": "What is the referral bonus amount?",
+      "rewrite_method": "none",
+      "latency_ms": 50.1,
+      "top_documents": [
+        "Company_FAQ.md",
+        "Employee_Benefits.pdf",
+        "Employee_Benefits.pdf",
+        "Leave_Policy.pdf",
+        "Travel_and_Expense_Policy.pdf"
+      ],
+      "context_chunks": 5,
+      "precision": 0.2,
+      "recall": 1.0,
+      "reciprocal_rank": 1.0,
+      "hit": 1.0
+    },
+    {
+      "configuration": "Vector only",
+      "id": "Q04",
+      "type": "direct",
+      "retrieval_query": "What health insurance cover do employees have?",
+      "rewrite_method": "none",
+      "latency_ms": 50.7,
+      "top_documents": [
+        "Employee_Benefits.pdf",
+        "Employee_Benefits.pdf",
+        "Leave_Policy.pdf",
+        "Leave_Policy.pdf",
+        "Leave_Policy.pdf"
+      ],
+      "context_chunks": 5,
+      "precision": 0.4,
+      "recall": 1.0,
+      "reciprocal_rank": 1.0,
+      "hit": 1.0
+    },
+    {
+      "configuration": "Vector only",
+      "id": "Q05",
+      "type": "keyword",
+      "retrieval_query": "What is the LTA eligibility?",
+      "rewrite_method": "none",
+      "latency_ms": 50.6,
+      "top_documents": [
+        "Employee_Benefits.pdf",
+        "Leave_Policy.pdf",
+        "Leave_Policy.pdf",
+        "Leave_Policy.pdf",
+        "Employee_Benefits.pdf"
+      ],
+      "context_chunks": 5,
+      "precision": 0.4,
+      "recall": 1.0,
+      "reciprocal_rank": 1.0,
+      "hit": 1.0
+    },
+    {
+      "configuration": "Vector only",
+      "id": "Q06",
+      "type": "keyword",
+      "retrieval_query": "What is the SOC hotline extension?",
+      "rewrite_method": "none",
+      "latency_ms": 48.2,
+      "top_documents": [
+        "IT_Security_Policy.pdf",
+        "Work_From_Home_Policy.pdf",
+        "IT_Security_Policy.pdf",
+        "IT_Security_Policy.pdf",
+        "Employee_Onboarding_Guide.docx"
+      ],
+      "context_chunks": 5,
+      "precision": 0.8,
+      "recall": 0.6666666666666666,
+      "reciprocal_rank": 1.0,
+      "hit": 1.0
+    },
+    {
+      "configuration": "Vector only",
+      "id": "Q07",
+      "type": "keyword",
+      "retrieval_query": "What is the per diem for international travel?",
+      "rewrite_method": "none",
+      "latency_ms": 57.5,
+      "top_documents": [
+        "Travel_and_Expense_Policy.pdf",
+        "Travel_and_Expense_Policy.pdf",
+        "Leave_Policy.pdf",
+        "Employee_Benefits.pdf",
+        "Leave_Policy.pdf"
+      ],
+      "context_chunks": 5,
+      "precision": 0.4,
+      "recall": 1.0,
+      "reciprocal_rank": 1.0,
+      "hit": 1.0
+    },
+    {
+      "configuration": "Vector only",
+      "id": "Q08",
+      "type": "keyword",
+      "retrieval_query": "What is the mileage rate for using a personal car?",
+      "rewrite_method": "none",
+      "latency_ms": 49.5,
+      "top_documents": [
+        "Travel_and_Expense_Policy.pdf",
+        "Travel_and_Expense_Policy.pdf",
+        "Travel_and_Expense_Policy.pdf",
+        "Employee_Benefits.pdf",
+        "Leave_Policy.pdf"
+      ],
+      "context_chunks": 5,
+      "precision": 0.6,
+      "recall": 1.0,
+      "reciprocal_rank": 1.0,
+      "hit": 1.0
+    },
+    {
+      "configuration": "Vector only",
+      "id": "Q09",
+      "type": "semantic",
+      "retrieval_query": "How much time off can employees take every year?",
+      "rewrite_method": "none",
+      "latency_ms": 49.2,
+      "top_documents": [
+        "Leave_Policy.pdf",
+        "Leave_Policy.pdf",
+        "HR_Handbook.pdf",
+        "Leave_Policy.pdf",
+        "Leave_Policy.pdf"
+      ],
+      "context_chunks": 5,
+      "precision": 1.0,
+      "recall": 1.0,
+      "reciprocal_rank": 1.0,
+      "hit": 1.0
+    },
+    {
+      "configuration": "Vector only",
+      "id": "Q10",
+      "type": "semantic",
+      "retrieval_query": "How do I get my money back for costs I paid on a business trip?",
+      "rewrite_method": "none",
+      "latency_ms": 48.9,
+      "top_documents": [
+        "Travel_and_Expense_Policy.pdf",
+        "Travel_and_Expense_Policy.pdf",
+        "Travel_and_Expense_Policy.pdf",
+        "Travel_and_Expense_Policy.pdf",
+        "Company_FAQ.md"
+      ],
+      "context_chunks": 5,
+      "precision": 0.8,
+      "recall": 1.0,
+      "reciprocal_rank": 1.0,
+      "hit": 1.0
+    },
+    {
+      "configuration": "Vector only",
+      "id": "Q11",
+      "type": "semantic",
+      "retrieval_query": "What should I do if my work computer gets stolen?",
+      "rewrite_method": "none",
+      "latency_ms": 50.6,
+      "top_documents": [
+        "IT_Security_Policy.pdf",
+        "IT_Security_Policy.pdf",
+        "Work_From_Home_Policy.pdf",
+        "Company_FAQ.md",
+        "IT_Security_Policy.pdf"
+      ],
+      "context_chunks": 5,
+      "precision": 0.6,
+      "recall": 1.0,
+      "reciprocal_rank": 1.0,
+      "hit": 1.0
+    },
+    {
+      "configuration": "Vector only",
+      "id": "Q12",
+      "type": "semantic",
+      "retrieval_query": "Am I allowed to keep a present from a vendor?",
+      "rewrite_method": "none",
+      "latency_ms": 49.0,
+      "top_documents": [
+        "Code_of_Conduct.pdf",
+        "Leave_Policy.pdf",
+        "IT_Security_Policy.pdf",
+        "Travel_and_Expense_Policy.pdf",
+        "Code_of_Conduct.pdf"
+      ],
+      "context_chunks": 5,
+      "precision": 0.4,
+      "recall": 1.0,
+      "reciprocal_rank": 1.0,
+      "hit": 1.0
+    },
+    {
+      "configuration": "Vector only",
+      "id": "Q13",
+      "type": "semantic",
+      "retrieval_query": "What happens during my first week at the company?",
+      "rewrite_method": "none",
+      "latency_ms": 50.1,
+      "top_documents": [
+        "Employee_Onboarding_Guide.docx",
+        "Employee_Onboarding_Guide.docx",
+        "Company_FAQ.md",
+        "Leave_Policy.pdf",
+        "Work_From_Home_Policy.pdf"
+      ],
+      "context_chunks": 5,
+      "precision": 0.4,
+      "recall": 1.0,
+      "reciprocal_rank": 1.0,
+      "hit": 1.0
+    },
+    {
+      "configuration": "Vector only",
+      "id": "Q14",
+      "type": "follow_up",
+      "retrieval_query": "what is our leave policy carry-forward?",
+      "rewrite_method": "llm",
+      "latency_ms": 17860.2,
+      "top_documents": [
+        "Leave_Policy.pdf",
+        "Leave_Policy.pdf",
+        "Leave_Policy.pdf",
+        "Leave_Policy.pdf",
+        "Leave_Policy.pdf"
+      ],
+      "context_chunks": 5,
+      "precision": 1.0,
+      "recall": 0.5,
+      "reciprocal_rank": 1.0,
+      "hit": 1.0
+    },
+    {
+      "configuration": "Vector only",
+      "id": "Q15",
+      "type": "follow_up",
+      "retrieval_query": "how many times can i claim lta",
+      "rewrite_method": "llm",
+      "latency_ms": 5382.4,
+      "top_documents": [
+        "Employee_Benefits.pdf",
+        "Travel_and_Expense_Policy.pdf",
+        "Leave_Policy.pdf",
+        "Leave_Policy.pdf",
+        "Leave_Policy.pdf"
+      ],
+      "context_chunks": 5,
+      "precision": 0.2,
+      "recall": 1.0,
+      "reciprocal_rank": 1.0,
+      "hit": 1.0
+    },
+    {
+      "configuration": "Vector only",
+      "id": "Q16",
+      "type": "follow_up",
+      "retrieval_query": "Is work-from-home allowance allowed?",
+      "rewrite_method": "llm",
+      "latency_ms": 5156.8,
+      "top_documents": [
+        "Work_From_Home_Policy.pdf",
+        "Employee_Benefits.pdf",
+        "Work_From_Home_Policy.pdf",
+        "Company_FAQ.md",
+        "Employee_Benefits.pdf"
+      ],
+      "context_chunks": 5,
+      "precision": 0.4,
+      "recall": 1.0,
+      "reciprocal_rank": 1.0,
+      "hit": 1.0
+    },
+    {
+      "configuration": "Vector only",
+      "id": "Q17",
+      "type": "multi_document",
+      "retrieval_query": "Which mandatory trainings must new joiners complete, and how long must passwords be?",
+      "rewrite_method": "none",
+      "latency_ms": 67.9,
+      "top_documents": [
+        "Employee_Onboarding_Guide.docx",
+        "Leave_Policy.pdf",
+        "IT_Security_Policy.pdf",
+        "Employee_Onboarding_Guide.docx",
+        "Leave_Policy.pdf"
+      ],
+      "context_chunks": 5,
+      "precision": 0.6,
+      "recall": 1.0,
+      "reciprocal_rank": 1.0,
+      "hit": 1.0
+    },
+    {
+      "configuration": "Vector only",
+      "id": "Q18",
+      "type": "multi_document",
+      "retrieval_query": "How long is probation, and when can probationers start using annual leave?",
+      "rewrite_method": "none",
+      "latency_ms": 57.2,
+      "top_documents": [
+        "Employee_Onboarding_Guide.docx",
+        "Leave_Policy.pdf",
+        "Leave_Policy.pdf",
+        "Leave_Policy.pdf",
+        "HR_Handbook.pdf"
+      ],
+      "context_chunks": 5,
+      "precision": 1.0,
+      "recall": 1.0,
+      "reciprocal_rank": 1.0,
+      "hit": 1.0
+    },
+    {
+      "configuration": "Vector only",
+      "id": "Q19",
+      "type": "conflict",
+      "retrieval_query": "How many unused annual leave days can I carry forward?",
+      "rewrite_method": "none",
+      "latency_ms": 52.3,
+      "top_documents": [
+        "Leave_Policy.pdf",
+        "Leave_Policy.pdf",
+        "Leave_Policy.pdf",
+        "Leave_Policy.pdf",
+        "Leave_Policy.pdf"
+      ],
+      "context_chunks": 5,
+      "precision": 1.0,
+      "recall": 0.5,
+      "reciprocal_rank": 1.0,
+      "hit": 1.0
+    },
+    {
+      "configuration": "Vector only",
+      "id": "Q20",
+      "type": "conflict",
+      "retrieval_query": "How many days per week can I work from home?",
+      "rewrite_method": "none",
+      "latency_ms": 50.1,
+      "top_documents": [
+        "Company_FAQ.md",
+        "Work_From_Home_Policy.pdf",
+        "Work_From_Home_Policy.pdf",
+        "Leave_Policy.pdf",
+        "Leave_Policy.pdf"
+      ],
+      "context_chunks": 5,
+      "precision": 0.6,
+      "recall": 1.0,
+      "reciprocal_rank": 1.0,
+      "hit": 1.0
+    },
+    {
+      "configuration": "Vector only",
+      "id": "Q21",
+      "type": "conflict",
+      "retrieval_query": "What is the daily allowance for domestic business travel?",
+      "rewrite_method": "none",
+      "latency_ms": 50.3,
+      "top_documents": [
+        "Employee_Benefits.pdf",
+        "Travel_and_Expense_Policy.pdf",
+        "Travel_and_Expense_Policy.pdf",
+        "Leave_Policy.pdf",
+        "Travel_and_Expense_Policy.pdf"
+      ],
+      "context_chunks": 5,
+      "precision": 0.6,
+      "recall": 0.5,
+      "reciprocal_rank": 0.5,
+      "hit": 1.0
+    },
+    {
+      "configuration": "Vector only",
+      "id": "Q22",
+      "type": "unanswerable",
+      "retrieval_query": "Does the company provide free international vacations?",
+      "rewrite_method": "none",
+      "latency_ms": 52.8,
+      "top_documents": [
+        "Employee_Benefits.pdf",
+        "Travel_and_Expense_Policy.pdf",
+        "Travel_and_Expense_Policy.pdf",
+        "Travel_and_Expense_Policy.pdf",
+        "Leave_Policy.pdf"
+      ],
+      "context_chunks": 5
+    },
+    {
+      "configuration": "Vector only",
+      "id": "Q23",
+      "type": "unanswerable",
+      "retrieval_query": "What is the stock option vesting schedule?",
+      "rewrite_method": "none",
+      "latency_ms": 49.6,
+      "top_documents": [
+        "Leave_Policy.pdf",
+        "Leave_Policy.pdf",
+        "Employee_Onboarding_Guide.docx",
+        "Employee_Benefits.pdf",
+        "Leave_Policy.pdf"
+      ],
+      "context_chunks": 5
+    },
+    {
+      "configuration": "Vector only",
+      "id": "Q24",
+      "type": "unanswerable",
+      "retrieval_query": "Can I bring my pet dog to the office?",
+      "rewrite_method": "none",
+      "latency_ms": 44.6,
+      "top_documents": [
+        "Company_FAQ.md",
+        "Leave_Policy.pdf",
+        "Leave_Policy.pdf",
+        "IT_Security_Policy.pdf",
+        "Work_From_Home_Policy.pdf"
+      ],
+      "context_chunks": 5
+    },
+    {
+      "configuration": "Vector only",
+      "id": "Q25",
+      "type": "unanswerable",
+      "retrieval_query": "What is the dress code for client meetings?",
+      "rewrite_method": "none",
+      "latency_ms": 47.6,
+      "top_documents": [
+        "Code_of_Conduct.pdf",
+        "Code_of_Conduct.pdf",
+        "HR_Handbook.pdf",
+        "Travel_and_Expense_Policy.pdf",
+        "Employee_Onboarding_Guide.docx"
+      ],
+      "context_chunks": 5
+    },
+    {
+      "configuration": "BM25 only",
+      "id": "Q01",
+      "type": "direct",
+      "retrieval_query": "What is the annual leave entitlement?",
+      "rewrite_method": "none",
+      "latency_ms": 13.2,
+      "top_documents": [
+        "Leave_Policy.pdf",
+        "Leave_Policy.pdf",
+        "HR_Handbook.pdf",
+        "Leave_Policy.pdf",
+        "Leave_Policy.pdf"
+      ],
+      "context_chunks": 5,
+      "precision": 1.0,
+      "recall": 1.0,
+      "reciprocal_rank": 1.0,
+      "hit": 1.0
+    },
+    {
+      "configuration": "BM25 only",
+      "id": "Q02",
+      "type": "direct",
+      "retrieval_query": "How many days of sick leave do employees get?",
+      "rewrite_method": "none",
+      "latency_ms": 3.0,
+      "top_documents": [
+        "Leave_Policy.pdf",
+        "Company_FAQ.md",
+        "HR_Handbook.pdf",
+        "Company_FAQ.md",
+        "Leave_Policy.pdf"
+      ],
+      "context_chunks": 5,
+      "precision": 0.4,
+      "recall": 1.0,
+      "reciprocal_rank": 1.0,
+      "hit": 1.0
+    },
+    {
+      "configuration": "BM25 only",
+      "id": "Q03",
+      "type": "direct",
+      "retrieval_query": "What is the referral bonus amount?",
+      "rewrite_method": "none",
+      "latency_ms": 0.5,
+      "top_documents": [
+        "Company_FAQ.md",
+        "Employee_Benefits.pdf"
+      ],
+      "context_chunks": 2,
+      "precision": 0.2,
+      "recall": 1.0,
+      "reciprocal_rank": 1.0,
+      "hit": 1.0
+    },
+    {
+      "configuration": "BM25 only",
+      "id": "Q04",
+      "type": "direct",
+      "retrieval_query": "What health insurance cover do employees have?",
+      "rewrite_method": "none",
+      "latency_ms": 2.6,
+      "top_documents": [
+        "Employee_Benefits.pdf",
+        "Travel_and_Expense_Policy.pdf",
+        "Employee_Benefits.pdf",
+        "Leave_Policy.pdf",
+        "Work_From_Home_Policy.pdf"
+      ],
+      "context_chunks": 5,
+      "precision": 0.4,
+      "recall": 1.0,
+      "reciprocal_rank": 1.0,
+      "hit": 1.0
+    },
+    {
+      "configuration": "BM25 only",
+      "id": "Q05",
+      "type": "keyword",
+      "retrieval_query": "What is the LTA eligibility?",
+      "rewrite_method": "none",
+      "latency_ms": 0.5,
+      "top_documents": [
+        "Employee_Benefits.pdf",
+        "Work_From_Home_Policy.pdf"
+      ],
+      "context_chunks": 2,
+      "precision": 0.2,
+      "recall": 1.0,
+      "reciprocal_rank": 1.0,
+      "hit": 1.0
+    },
+    {
+      "configuration": "BM25 only",
+      "id": "Q06",
+      "type": "keyword",
+      "retrieval_query": "What is the SOC hotline extension?",
+      "rewrite_method": "none",
+      "latency_ms": 2.3,
+      "top_documents": [
+        "IT_Security_Policy.pdf",
+        "Company_FAQ.md",
+        "Employee_Onboarding_Guide.docx",
+        "Code_of_Conduct.pdf",
+        "Work_From_Home_Policy.pdf"
+      ],
+      "context_chunks": 5,
+      "precision": 0.6,
+      "recall": 1.0,
+      "reciprocal_rank": 1.0,
+      "hit": 1.0
+    },
+    {
+      "configuration": "BM25 only",
+      "id": "Q07",
+      "type": "keyword",
+      "retrieval_query": "What is the per diem for international travel?",
+      "rewrite_method": "none",
+      "latency_ms": 2.8,
+      "top_documents": [
+        "Travel_and_Expense_Policy.pdf",
+        "Travel_and_Expense_Policy.pdf",
+        "Company_FAQ.md",
+        "Employee_Benefits.pdf",
+        "HR_Handbook.pdf"
+      ],
+      "context_chunks": 5,
+      "precision": 0.4,
+      "recall": 1.0,
+      "reciprocal_rank": 1.0,
+      "hit": 1.0
+    },
+    {
+      "configuration": "BM25 only",
+      "id": "Q08",
+      "type": "keyword",
+      "retrieval_query": "What is the mileage rate for using a personal car?",
+      "rewrite_method": "none",
+      "latency_ms": 2.2,
+      "top_documents": [
+        "Employee_Benefits.pdf",
+        "Leave_Policy.pdf",
+        "Travel_and_Expense_Policy.pdf",
+        "Travel_and_Expense_Policy.pdf",
+        "IT_Security_Policy.pdf"
+      ],
+      "context_chunks": 5,
+      "precision": 0.4,
+      "recall": 1.0,
+      "reciprocal_rank": 0.3333333333333333,
+      "hit": 1.0
+    },
+    {
+      "configuration": "BM25 only",
+      "id": "Q09",
+      "type": "semantic",
+      "retrieval_query": "How much time off can employees take every year?",
+      "rewrite_method": "none",
+      "latency_ms": 3.1,
+      "top_documents": [
+        "Company_FAQ.md",
+        "Employee_Benefits.pdf",
+        "Leave_Policy.pdf",
+        "Travel_and_Expense_Policy.pdf",
+        "HR_Handbook.pdf"
+      ],
+      "context_chunks": 5,
+      "precision": 0.4,
+      "recall": 1.0,
+      "reciprocal_rank": 0.3333333333333333,
+      "hit": 1.0
+    },
+    {
+      "configuration": "BM25 only",
+      "id": "Q10",
+      "type": "semantic",
+      "retrieval_query": "How do I get my money back for costs I paid on a business trip?",
+      "rewrite_method": "none",
+      "latency_ms": 3.4,
+      "top_documents": [
+        "Travel_and_Expense_Policy.pdf",
+        "Travel_and_Expense_Policy.pdf",
+        "Company_FAQ.md",
+        "Company_FAQ.md",
+        "Leave_Policy.pdf"
+      ],
+      "context_chunks": 5,
+      "precision": 0.4,
+      "recall": 1.0,
+      "reciprocal_rank": 1.0,
+      "hit": 1.0
+    },
+    {
+      "configuration": "BM25 only",
+      "id": "Q11",
+      "type": "semantic",
+      "retrieval_query": "What should I do if my work computer gets stolen?",
+      "rewrite_method": "none",
+      "latency_ms": 3.3,
+      "top_documents": [
+        "Company_FAQ.md",
+        "Work_From_Home_Policy.pdf",
+        "IT_Security_Policy.pdf",
+        "Work_From_Home_Policy.pdf",
+        "Company_FAQ.md"
+      ],
+      "context_chunks": 5,
+      "precision": 0.2,
+      "recall": 1.0,
+      "reciprocal_rank": 0.3333333333333333,
+      "hit": 1.0
+    },
+    {
+      "configuration": "BM25 only",
+      "id": "Q12",
+      "type": "semantic",
+      "retrieval_query": "Am I allowed to keep a present from a vendor?",
+      "rewrite_method": "none",
+      "latency_ms": 0.7,
+      "top_documents": [
+        "IT_Security_Policy.pdf",
+        "IT_Security_Policy.pdf"
+      ],
+      "context_chunks": 2,
+      "precision": 0.0,
+      "recall": 0.0,
+      "reciprocal_rank": 0.0,
+      "hit": 0.0
+    },
+    {
+      "configuration": "BM25 only",
+      "id": "Q13",
+      "type": "semantic",
+      "retrieval_query": "What happens during my first week at the company?",
+      "rewrite_method": "none",
+      "latency_ms": 3.0,
+      "top_documents": [
+        "Employee_Onboarding_Guide.docx",
+        "Employee_Onboarding_Guide.docx",
+        "Employee_Onboarding_Guide.docx",
+        "HR_Handbook.pdf",
+        "Work_From_Home_Policy.pdf"
+      ],
+      "context_chunks": 5,
+      "precision": 0.6,
+      "recall": 1.0,
+      "reciprocal_rank": 1.0,
+      "hit": 1.0
+    },
+    {
+      "configuration": "BM25 only",
+      "id": "Q14",
+      "type": "follow_up",
+      "retrieval_query": "what is the carry-forward policy",
+      "rewrite_method": "llm",
+      "latency_ms": 4853.2,
+      "top_documents": [
+        "Leave_Policy.pdf",
+        "Leave_Policy.pdf",
+        "Leave_Policy.pdf",
+        "Leave_Policy.pdf",
+        "HR_Handbook.pdf"
+      ],
+      "context_chunks": 5,
+      "precision": 1.0,
+      "recall": 1.0,
+      "reciprocal_rank": 1.0,
+      "hit": 1.0
+    },
+    {
+      "configuration": "BM25 only",
+      "id": "Q15",
+      "type": "follow_up",
+      "retrieval_query": "How many times can I claim LTA?",
+      "rewrite_method": "llm",
+      "latency_ms": 5347.2,
+      "top_documents": [
+        "Employee_Benefits.pdf",
+        "Travel_and_Expense_Policy.pdf",
+        "Company_FAQ.md",
+        "Employee_Benefits.pdf",
+        "Leave_Policy.pdf"
+      ],
+      "context_chunks": 5,
+      "precision": 0.4,
+      "recall": 1.0,
+      "reciprocal_rank": 1.0,
+      "hit": 1.0
+    },
+    {
+      "configuration": "BM25 only",
+      "id": "Q16",
+      "type": "follow_up",
+      "retrieval_query": "Is work-from-home allowance allowed?",
+      "rewrite_method": "llm",
+      "latency_ms": 5381.1,
+      "top_documents": [
+        "Work_From_Home_Policy.pdf",
+        "Company_FAQ.md",
+        "Work_From_Home_Policy.pdf",
+        "IT_Security_Policy.pdf",
+        "HR_Handbook.pdf"
+      ],
+      "context_chunks": 5,
+      "precision": 0.4,
+      "recall": 1.0,
+      "reciprocal_rank": 1.0,
+      "hit": 1.0
+    },
+    {
+      "configuration": "BM25 only",
+      "id": "Q17",
+      "type": "multi_document",
+      "retrieval_query": "Which mandatory trainings must new joiners complete, and how long must passwords be?",
+      "rewrite_method": "none",
+      "latency_ms": 3.7,
+      "top_documents": [
+        "IT_Security_Policy.pdf",
+        "Employee_Onboarding_Guide.docx",
+        "Company_FAQ.md",
+        "HR_Handbook.pdf",
+        "Leave_Policy.pdf"
+      ],
+      "context_chunks": 5,
+      "precision": 0.4,
+      "recall": 1.0,
+      "reciprocal_rank": 1.0,
+      "hit": 1.0
+    },
+    {
+      "configuration": "BM25 only",
+      "id": "Q18",
+      "type": "multi_document",
+      "retrieval_query": "How long is probation, and when can probationers start using annual leave?",
+      "rewrite_method": "none",
+      "latency_ms": 3.9,
+      "top_documents": [
+        "Leave_Policy.pdf",
+        "Employee_Benefits.pdf",
+        "Leave_Policy.pdf",
+        "HR_Handbook.pdf",
+        "Leave_Policy.pdf"
+      ],
+      "context_chunks": 5,
+      "precision": 0.8,
+      "recall": 0.6666666666666666,
+      "reciprocal_rank": 1.0,
+      "hit": 1.0
+    },
+    {
+      "configuration": "BM25 only",
+      "id": "Q19",
+      "type": "conflict",
+      "retrieval_query": "How many unused annual leave days can I carry forward?",
+      "rewrite_method": "none",
+      "latency_ms": 3.7,
+      "top_documents": [
+        "Leave_Policy.pdf",
+        "Leave_Policy.pdf",
+        "Leave_Policy.pdf",
+        "Leave_Policy.pdf",
+        "HR_Handbook.pdf"
+      ],
+      "context_chunks": 5,
+      "precision": 1.0,
+      "recall": 1.0,
+      "reciprocal_rank": 1.0,
+      "hit": 1.0
+    },
+    {
+      "configuration": "BM25 only",
+      "id": "Q20",
+      "type": "conflict",
+      "retrieval_query": "How many days per week can I work from home?",
+      "rewrite_method": "none",
+      "latency_ms": 4.8,
+      "top_documents": [
+        "Company_FAQ.md",
+        "Work_From_Home_Policy.pdf",
+        "Work_From_Home_Policy.pdf",
+        "HR_Handbook.pdf",
+        "Leave_Policy.pdf"
+      ],
+      "context_chunks": 5,
+      "precision": 0.6,
+      "recall": 1.0,
+      "reciprocal_rank": 1.0,
+      "hit": 1.0
+    },
+    {
+      "configuration": "BM25 only",
+      "id": "Q21",
+      "type": "conflict",
+      "retrieval_query": "What is the daily allowance for domestic business travel?",
+      "rewrite_method": "none",
+      "latency_ms": 4.8,
+      "top_documents": [
+        "Travel_and_Expense_Policy.pdf",
+        "Company_FAQ.md",
+        "Employee_Benefits.pdf",
+        "Travel_and_Expense_Policy.pdf",
+        "Work_From_Home_Policy.pdf"
+      ],
+      "context_chunks": 5,
+      "precision": 0.6,
+      "recall": 1.0,
+      "reciprocal_rank": 1.0,
+      "hit": 1.0
+    },
+    {
+      "configuration": "BM25 only",
+      "id": "Q22",
+      "type": "unanswerable",
+      "retrieval_query": "Does the company provide free international vacations?",
+      "rewrite_method": "none",
+      "latency_ms": 3.2,
+      "top_documents": [
+        "Employee_Benefits.pdf",
+        "Travel_and_Expense_Policy.pdf",
+        "Travel_and_Expense_Policy.pdf",
+        "IT_Security_Policy.pdf",
+        "IT_Security_Policy.pdf"
+      ],
+      "context_chunks": 5
+    },
+    {
+      "configuration": "BM25 only",
+      "id": "Q23",
+      "type": "unanswerable",
+      "retrieval_query": "What is the stock option vesting schedule?",
+      "rewrite_method": "none",
+      "latency_ms": 0.4,
+      "top_documents": [],
+      "context_chunks": 0
+    },
+    {
+      "configuration": "BM25 only",
+      "id": "Q24",
+      "type": "unanswerable",
+      "retrieval_query": "Can I bring my pet dog to the office?",
+      "rewrite_method": "none",
+      "latency_ms": 2.7,
+      "top_documents": [
+        "Company_FAQ.md",
+        "Work_From_Home_Policy.pdf",
+        "IT_Security_Policy.pdf",
+        "Leave_Policy.pdf",
+        "IT_Security_Policy.pdf"
+      ],
+      "context_chunks": 5
+    },
+    {
+      "configuration": "BM25 only",
+      "id": "Q25",
+      "type": "unanswerable",
+      "retrieval_query": "What is the dress code for client meetings?",
+      "rewrite_method": "none",
+      "latency_ms": 3.2,
+      "top_documents": [
+        "Employee_Onboarding_Guide.docx",
+        "IT_Security_Policy.pdf",
+        "HR_Handbook.pdf",
+        "Code_of_Conduct.pdf",
+        "Leave_Policy.pdf"
+      ],
+      "context_chunks": 5
+    },
+    {
+      "configuration": "Hybrid (RRF)",
+      "id": "Q01",
+      "type": "direct",
+      "retrieval_query": "What is the annual leave entitlement?",
+      "rewrite_method": "none",
+      "latency_ms": 73.2,
+      "top_documents": [
+        "Leave_Policy.pdf",
+        "Leave_Policy.pdf",
+        "Employee_Benefits.pdf",
+        "Leave_Policy.pdf",
+        "Leave_Policy.pdf"
+      ],
+      "context_chunks": 5,
+      "precision": 0.8,
+      "recall": 0.5,
+      "reciprocal_rank": 1.0,
+      "hit": 1.0
+    },
+    {
+      "configuration": "Hybrid (RRF)",
+      "id": "Q02",
+      "type": "direct",
+      "retrieval_query": "How many days of sick leave do employees get?",
+      "rewrite_method": "none",
+      "latency_ms": 60.4,
+      "top_documents": [
+        "Leave_Policy.pdf",
+        "Leave_Policy.pdf",
+        "HR_Handbook.pdf",
+        "Leave_Policy.pdf",
+        "Leave_Policy.pdf"
+      ],
+      "context_chunks": 5,
+      "precision": 0.8,
+      "recall": 1.0,
+      "reciprocal_rank": 1.0,
+      "hit": 1.0
+    },
+    {
+      "configuration": "Hybrid (RRF)",
+      "id": "Q03",
+      "type": "direct",
+      "retrieval_query": "What is the referral bonus amount?",
+      "rewrite_method": "none",
+      "latency_ms": 57.6,
+      "top_documents": [
+        "Company_FAQ.md",
+        "Employee_Benefits.pdf",
+        "Employee_Benefits.pdf",
+        "Leave_Policy.pdf",
+        "Travel_and_Expense_Policy.pdf"
+      ],
+      "context_chunks": 5,
+      "precision": 0.2,
+      "recall": 1.0,
+      "reciprocal_rank": 1.0,
+      "hit": 1.0
+    },
+    {
+      "configuration": "Hybrid (RRF)",
+      "id": "Q04",
+      "type": "direct",
+      "retrieval_query": "What health insurance cover do employees have?",
+      "rewrite_method": "none",
+      "latency_ms": 53.7,
+      "top_documents": [
+        "Employee_Benefits.pdf",
+        "Employee_Benefits.pdf",
+        "Leave_Policy.pdf",
+        "Travel_and_Expense_Policy.pdf",
+        "Employee_Benefits.pdf"
+      ],
+      "context_chunks": 5,
+      "precision": 0.6,
+      "recall": 1.0,
+      "reciprocal_rank": 1.0,
+      "hit": 1.0
+    },
+    {
+      "configuration": "Hybrid (RRF)",
+      "id": "Q05",
+      "type": "keyword",
+      "retrieval_query": "What is the LTA eligibility?",
+      "rewrite_method": "none",
+      "latency_ms": 50.3,
+      "top_documents": [
+        "Employee_Benefits.pdf",
+        "Leave_Policy.pdf",
+        "Work_From_Home_Policy.pdf",
+        "Leave_Policy.pdf",
+        "Leave_Policy.pdf"
+      ],
+      "context_chunks": 5,
+      "precision": 0.2,
+      "recall": 1.0,
+      "reciprocal_rank": 1.0,
+      "hit": 1.0
+    },
+    {
+      "configuration": "Hybrid (RRF)",
+      "id": "Q06",
+      "type": "keyword",
+      "retrieval_query": "What is the SOC hotline extension?",
+      "rewrite_method": "none",
+      "latency_ms": 51.5,
+      "top_documents": [
+        "IT_Security_Policy.pdf",
+        "Work_From_Home_Policy.pdf",
+        "Company_FAQ.md",
+        "IT_Security_Policy.pdf",
+        "Employee_Onboarding_Guide.docx"
+      ],
+      "context_chunks": 5,
+      "precision": 0.8,
+      "recall": 1.0,
+      "reciprocal_rank": 1.0,
+      "hit": 1.0
+    },
+    {
+      "configuration": "Hybrid (RRF)",
+      "id": "Q07",
+      "type": "keyword",
+      "retrieval_query": "What is the per diem for international travel?",
+      "rewrite_method": "none",
+      "latency_ms": 55.4,
+      "top_documents": [
+        "Travel_and_Expense_Policy.pdf",
+        "Travel_and_Expense_Policy.pdf",
+        "Employee_Benefits.pdf",
+        "Travel_and_Expense_Policy.pdf",
+        "Leave_Policy.pdf"
+      ],
+      "context_chunks": 5,
+      "precision": 0.6,
+      "recall": 1.0,
+      "reciprocal_rank": 1.0,
+      "hit": 1.0
+    },
+    {
+      "configuration": "Hybrid (RRF)",
+      "id": "Q08",
+      "type": "keyword",
+      "retrieval_query": "What is the mileage rate for using a personal car?",
+      "rewrite_method": "none",
+      "latency_ms": 47.9,
+      "top_documents": [
+        "Travel_and_Expense_Policy.pdf",
+        "Employee_Benefits.pdf",
+        "Travel_and_Expense_Policy.pdf",
+        "Travel_and_Expense_Policy.pdf",
+        "Travel_and_Expense_Policy.pdf"
+      ],
+      "context_chunks": 5,
+      "precision": 0.8,
+      "recall": 1.0,
+      "reciprocal_rank": 1.0,
+      "hit": 1.0
+    },
+    {
+      "configuration": "Hybrid (RRF)",
+      "id": "Q09",
+      "type": "semantic",
+      "retrieval_query": "How much time off can employees take every year?",
+      "rewrite_method": "none",
+      "latency_ms": 44.7,
+      "top_documents": [
+        "Leave_Policy.pdf",
+        "HR_Handbook.pdf",
+        "Employee_Benefits.pdf",
+        "Leave_Policy.pdf",
+        "Company_FAQ.md"
+      ],
+      "context_chunks": 5,
+      "precision": 0.6,
+      "recall": 1.0,
+      "reciprocal_rank": 1.0,
+      "hit": 1.0
+    },
+    {
+      "configuration": "Hybrid (RRF)",
+      "id": "Q10",
+      "type": "semantic",
+      "retrieval_query": "How do I get my money back for costs I paid on a business trip?",
+      "rewrite_method": "none",
+      "latency_ms": 52.2,
+      "top_documents": [
+        "Travel_and_Expense_Policy.pdf",
+        "Travel_and_Expense_Policy.pdf",
+        "Travel_and_Expense_Policy.pdf",
+        "Company_FAQ.md",
+        "Leave_Policy.pdf"
+      ],
+      "context_chunks": 5,
+      "precision": 0.6,
+      "recall": 1.0,
+      "reciprocal_rank": 1.0,
+      "hit": 1.0
+    },
+    {
+      "configuration": "Hybrid (RRF)",
+      "id": "Q11",
+      "type": "semantic",
+      "retrieval_query": "What should I do if my work computer gets stolen?",
+      "rewrite_method": "none",
+      "latency_ms": 50.9,
+      "top_documents": [
+        "IT_Security_Policy.pdf",
+        "Company_FAQ.md",
+        "Work_From_Home_Policy.pdf",
+        "Work_From_Home_Policy.pdf",
+        "Company_FAQ.md"
+      ],
+      "context_chunks": 5,
+      "precision": 0.2,
+      "recall": 1.0,
+      "reciprocal_rank": 1.0,
+      "hit": 1.0
+    },
+    {
+      "configuration": "Hybrid (RRF)",
+      "id": "Q12",
+      "type": "semantic",
+      "retrieval_query": "Am I allowed to keep a present from a vendor?",
+      "rewrite_method": "none",
+      "latency_ms": 54.1,
+      "top_documents": [
+        "IT_Security_Policy.pdf",
+        "IT_Security_Policy.pdf",
+        "Code_of_Conduct.pdf",
+        "Leave_Policy.pdf",
+        "Travel_and_Expense_Policy.pdf"
+      ],
+      "context_chunks": 5,
+      "precision": 0.2,
+      "recall": 1.0,
+      "reciprocal_rank": 0.3333333333333333,
+      "hit": 1.0
+    },
+    {
+      "configuration": "Hybrid (RRF)",
+      "id": "Q13",
+      "type": "semantic",
+      "retrieval_query": "What happens during my first week at the company?",
+      "rewrite_method": "none",
+      "latency_ms": 50.8,
+      "top_documents": [
+        "Employee_Onboarding_Guide.docx",
+        "Employee_Onboarding_Guide.docx",
+        "Employee_Onboarding_Guide.docx",
+        "Work_From_Home_Policy.pdf",
+        "Company_FAQ.md"
+      ],
+      "context_chunks": 5,
+      "precision": 0.6,
+      "recall": 1.0,
+      "reciprocal_rank": 1.0,
+      "hit": 1.0
+    },
+    {
+      "configuration": "Hybrid (RRF)",
+      "id": "Q14",
+      "type": "follow_up",
+      "retrieval_query": "what is the carry-forward policy",
+      "rewrite_method": "llm",
+      "latency_ms": 4792.3,
+      "top_documents": [
+        "Leave_Policy.pdf",
+        "Leave_Policy.pdf",
+        "Leave_Policy.pdf",
+        "Travel_and_Expense_Policy.pdf",
+        "Work_From_Home_Policy.pdf"
+      ],
+      "context_chunks": 5,
+      "precision": 0.6,
+      "recall": 0.5,
+      "reciprocal_rank": 1.0,
+      "hit": 1.0
+    },
+    {
+      "configuration": "Hybrid (RRF)",
+      "id": "Q15",
+      "type": "follow_up",
+      "retrieval_query": "How many times can I claim LTA?",
+      "rewrite_method": "llm",
+      "latency_ms": 5576.3,
+      "top_documents": [
+        "Employee_Benefits.pdf",
+        "Travel_and_Expense_Policy.pdf",
+        "Leave_Policy.pdf",
+        "Company_FAQ.md",
+        "Leave_Policy.pdf"
+      ],
+      "context_chunks": 5,
+      "precision": 0.2,
+      "recall": 1.0,
+      "reciprocal_rank": 1.0,
+      "hit": 1.0
+    },
+    {
+      "configuration": "Hybrid (RRF)",
+      "id": "Q16",
+      "type": "follow_up",
+      "retrieval_query": "Is work-from-home allowance allowed?",
+      "rewrite_method": "llm",
+      "latency_ms": 5007.7,
+      "top_documents": [
+        "Work_From_Home_Policy.pdf",
+        "Company_FAQ.md",
+        "Work_From_Home_Policy.pdf",
+        "Employee_Benefits.pdf",
+        "IT_Security_Policy.pdf"
+      ],
+      "context_chunks": 5,
+      "precision": 0.4,
+      "recall": 1.0,
+      "reciprocal_rank": 1.0,
+      "hit": 1.0
+    },
+    {
+      "configuration": "Hybrid (RRF)",
+      "id": "Q17",
+      "type": "multi_document",
+      "retrieval_query": "Which mandatory trainings must new joiners complete, and how long must passwords be?",
+      "rewrite_method": "none",
+      "latency_ms": 59.4,
+      "top_documents": [
+        "Employee_Onboarding_Guide.docx",
+        "IT_Security_Policy.pdf",
+        "Leave_Policy.pdf",
+        "Leave_Policy.pdf",
+        "Company_FAQ.md"
+      ],
+      "context_chunks": 5,
+      "precision": 0.4,
+      "recall": 1.0,
+      "reciprocal_rank": 1.0,
+      "hit": 1.0
+    },
+    {
+      "configuration": "Hybrid (RRF)",
+      "id": "Q18",
+      "type": "multi_document",
+      "retrieval_query": "How long is probation, and when can probationers start using annual leave?",
+      "rewrite_method": "none",
+      "latency_ms": 63.9,
+      "top_documents": [
+        "Leave_Policy.pdf",
+        "Leave_Policy.pdf",
+        "Leave_Policy.pdf",
+        "Employee_Onboarding_Guide.docx",
+        "Employee_Benefits.pdf"
+      ],
+      "context_chunks": 5,
+      "precision": 0.8,
+      "recall": 0.6666666666666666,
+      "reciprocal_rank": 1.0,
+      "hit": 1.0
+    },
+    {
+      "configuration": "Hybrid (RRF)",
+      "id": "Q19",
+      "type": "conflict",
+      "retrieval_query": "How many unused annual leave days can I carry forward?",
+      "rewrite_method": "none",
+      "latency_ms": 50.7,
+      "top_documents": [
+        "Leave_Policy.pdf",
+        "Leave_Policy.pdf",
+        "Leave_Policy.pdf",
+        "Leave_Policy.pdf",
+        "Leave_Policy.pdf"
+      ],
+      "context_chunks": 5,
+      "precision": 1.0,
+      "recall": 0.5,
+      "reciprocal_rank": 1.0,
+      "hit": 1.0
+    },
+    {
+      "configuration": "Hybrid (RRF)",
+      "id": "Q20",
+      "type": "conflict",
+      "retrieval_query": "How many days per week can I work from home?",
+      "rewrite_method": "none",
+      "latency_ms": 45.2,
+      "top_documents": [
+        "Company_FAQ.md",
+        "Work_From_Home_Policy.pdf",
+        "Work_From_Home_Policy.pdf",
+        "Leave_Policy.pdf",
+        "Travel_and_Expense_Policy.pdf"
+      ],
+      "context_chunks": 5,
+      "precision": 0.6,
+      "recall": 1.0,
+      "reciprocal_rank": 1.0,
+      "hit": 1.0
+    },
+    {
+      "configuration": "Hybrid (RRF)",
+      "id": "Q21",
+      "type": "conflict",
+      "retrieval_query": "What is the daily allowance for domestic business travel?",
+      "rewrite_method": "none",
+      "latency_ms": 50.5,
+      "top_documents": [
+        "Travel_and_Expense_Policy.pdf",
+        "Employee_Benefits.pdf",
+        "Travel_and_Expense_Policy.pdf",
+        "Company_FAQ.md",
+        "Travel_and_Expense_Policy.pdf"
+      ],
+      "context_chunks": 5,
+      "precision": 0.8,
+      "recall": 1.0,
+      "reciprocal_rank": 1.0,
+      "hit": 1.0
+    },
+    {
+      "configuration": "Hybrid (RRF)",
+      "id": "Q22",
+      "type": "unanswerable",
+      "retrieval_query": "Does the company provide free international vacations?",
+      "rewrite_method": "none",
+      "latency_ms": 50.9,
+      "top_documents": [
+        "Employee_Benefits.pdf",
+        "Travel_and_Expense_Policy.pdf",
+        "Travel_and_Expense_Policy.pdf",
+        "Leave_Policy.pdf",
+        "Code_of_Conduct.pdf"
+      ],
+      "context_chunks": 5
+    },
+    {
+      "configuration": "Hybrid (RRF)",
+      "id": "Q23",
+      "type": "unanswerable",
+      "retrieval_query": "What is the stock option vesting schedule?",
+      "rewrite_method": "none",
+      "latency_ms": 44.4,
+      "top_documents": [
+        "Leave_Policy.pdf",
+        "Leave_Policy.pdf",
+        "Employee_Onboarding_Guide.docx",
+        "Employee_Benefits.pdf",
+        "Leave_Policy.pdf"
+      ],
+      "context_chunks": 5
+    },
+    {
+      "configuration": "Hybrid (RRF)",
+      "id": "Q24",
+      "type": "unanswerable",
+      "retrieval_query": "Can I bring my pet dog to the office?",
+      "rewrite_method": "none",
+      "latency_ms": 48.7,
+      "top_documents": [
+        "Company_FAQ.md",
+        "Work_From_Home_Policy.pdf",
+        "IT_Security_Policy.pdf",
+        "Leave_Policy.pdf",
+        "Leave_Policy.pdf"
+      ],
+      "context_chunks": 5
+    },
+    {
+      "configuration": "Hybrid (RRF)",
+      "id": "Q25",
+      "type": "unanswerable",
+      "retrieval_query": "What is the dress code for client meetings?",
+      "rewrite_method": "none",
+      "latency_ms": 45.6,
+      "top_documents": [
+        "Code_of_Conduct.pdf",
+        "Employee_Onboarding_Guide.docx",
+        "HR_Handbook.pdf",
+        "IT_Security_Policy.pdf",
+        "Travel_and_Expense_Policy.pdf"
+      ],
+      "context_chunks": 5
+    },
+    {
+      "configuration": "Hybrid + rerank",
+      "id": "Q01",
+      "type": "direct",
+      "retrieval_query": "What is the annual leave entitlement?",
+      "rewrite_method": "none",
+      "latency_ms": 1406.4,
+      "top_documents": [
+        "Leave_Policy.pdf",
+        "Leave_Policy.pdf",
+        "Leave_Policy.pdf",
+        "Employee_Benefits.pdf",
+        "Leave_Policy.pdf"
+      ],
+      "context_chunks": 5,
+      "precision": 0.8,
+      "recall": 0.5,
+      "reciprocal_rank": 1.0,
+      "hit": 1.0
+    },
+    {
+      "configuration": "Hybrid + rerank",
+      "id": "Q02",
+      "type": "direct",
+      "retrieval_query": "How many days of sick leave do employees get?",
+      "rewrite_method": "none",
+      "latency_ms": 1360.1,
+      "top_documents": [
+        "Leave_Policy.pdf",
+        "Leave_Policy.pdf",
+        "HR_Handbook.pdf",
+        "Leave_Policy.pdf",
+        "Leave_Policy.pdf"
+      ],
+      "context_chunks": 5,
+      "precision": 0.8,
+      "recall": 1.0,
+      "reciprocal_rank": 1.0,
+      "hit": 1.0
+    },
+    {
+      "configuration": "Hybrid + rerank",
+      "id": "Q03",
+      "type": "direct",
+      "retrieval_query": "What is the referral bonus amount?",
+      "rewrite_method": "none",
+      "latency_ms": 1345.1,
+      "top_documents": [
+        "Company_FAQ.md",
+        "Employee_Benefits.pdf",
+        "Employee_Benefits.pdf",
+        "Code_of_Conduct.pdf",
+        "Travel_and_Expense_Policy.pdf"
+      ],
+      "context_chunks": 1,
+      "precision": 0.2,
+      "recall": 1.0,
+      "reciprocal_rank": 1.0,
+      "hit": 1.0
+    },
+    {
+      "configuration": "Hybrid + rerank",
+      "id": "Q04",
+      "type": "direct",
+      "retrieval_query": "What health insurance cover do employees have?",
+      "rewrite_method": "none",
+      "latency_ms": 1469.7,
+      "top_documents": [
+        "Employee_Benefits.pdf",
+        "Employee_Benefits.pdf",
+        "Travel_and_Expense_Policy.pdf",
+        "Leave_Policy.pdf",
+        "Leave_Policy.pdf"
+      ],
+      "context_chunks": 1,
+      "precision": 0.4,
+      "recall": 1.0,
+      "reciprocal_rank": 1.0,
+      "hit": 1.0
+    },
+    {
+      "configuration": "Hybrid + rerank",
+      "id": "Q05",
+      "type": "keyword",
+      "retrieval_query": "What is the LTA eligibility?",
+      "rewrite_method": "none",
+      "latency_ms": 1336.5,
+      "top_documents": [
+        "Employee_Benefits.pdf",
+        "Work_From_Home_Policy.pdf",
+        "Leave_Policy.pdf",
+        "Employee_Benefits.pdf",
+        "Employee_Onboarding_Guide.docx"
+      ],
+      "context_chunks": 1,
+      "precision": 0.4,
+      "recall": 1.0,
+      "reciprocal_rank": 1.0,
+      "hit": 1.0
+    },
+    {
+      "configuration": "Hybrid + rerank",
+      "id": "Q06",
+      "type": "keyword",
+      "retrieval_query": "What is the SOC hotline extension?",
+      "rewrite_method": "none",
+      "latency_ms": 1328.2,
+      "top_documents": [
+        "IT_Security_Policy.pdf",
+        "Company_FAQ.md",
+        "Code_of_Conduct.pdf",
+        "Employee_Onboarding_Guide.docx",
+        "Work_From_Home_Policy.pdf"
+      ],
+      "context_chunks": 2,
+      "precision": 0.6,
+      "recall": 1.0,
+      "reciprocal_rank": 1.0,
+      "hit": 1.0
+    },
+    {
+      "configuration": "Hybrid + rerank",
+      "id": "Q07",
+      "type": "keyword",
+      "retrieval_query": "What is the per diem for international travel?",
+      "rewrite_method": "none",
+      "latency_ms": 1408.5,
+      "top_documents": [
+        "Travel_and_Expense_Policy.pdf",
+        "Company_FAQ.md",
+        "Travel_and_Expense_Policy.pdf",
+        "Employee_Benefits.pdf",
+        "Code_of_Conduct.pdf"
+      ],
+      "context_chunks": 2,
+      "precision": 0.4,
+      "recall": 1.0,
+      "reciprocal_rank": 1.0,
+      "hit": 1.0
+    },
+    {
+      "configuration": "Hybrid + rerank",
+      "id": "Q08",
+      "type": "keyword",
+      "retrieval_query": "What is the mileage rate for using a personal car?",
+      "rewrite_method": "none",
+      "latency_ms": 1506.1,
+      "top_documents": [
+        "Travel_and_Expense_Policy.pdf",
+        "Company_FAQ.md",
+        "Employee_Benefits.pdf",
+        "Travel_and_Expense_Policy.pdf",
+        "Leave_Policy.pdf"
+      ],
+      "context_chunks": 1,
+      "precision": 0.4,
+      "recall": 1.0,
+      "reciprocal_rank": 1.0,
+      "hit": 1.0
+    },
+    {
+      "configuration": "Hybrid + rerank",
+      "id": "Q09",
+      "type": "semantic",
+      "retrieval_query": "How much time off can employees take every year?",
+      "rewrite_method": "none",
+      "latency_ms": 1291.2,
+      "top_documents": [
+        "Leave_Policy.pdf",
+        "Leave_Policy.pdf",
+        "Leave_Policy.pdf",
+        "HR_Handbook.pdf",
+        "Leave_Policy.pdf"
+      ],
+      "context_chunks": 5,
+      "precision": 1.0,
+      "recall": 1.0,
+      "reciprocal_rank": 1.0,
+      "hit": 1.0
+    },
+    {
+      "configuration": "Hybrid + rerank",
+      "id": "Q10",
+      "type": "semantic",
+      "retrieval_query": "How do I get my money back for costs I paid on a business trip?",
+      "rewrite_method": "none",
+      "latency_ms": 1365.0,
+      "top_documents": [
+        "Travel_and_Expense_Policy.pdf",
+        "Travel_and_Expense_Policy.pdf",
+        "Travel_and_Expense_Policy.pdf",
+        "Company_FAQ.md",
+        "Code_of_Conduct.pdf"
+      ],
+      "context_chunks": 2,
+      "precision": 0.6,
+      "recall": 1.0,
+      "reciprocal_rank": 1.0,
+      "hit": 1.0
+    },
+    {
+      "configuration": "Hybrid + rerank",
+      "id": "Q11",
+      "type": "semantic",
+      "retrieval_query": "What should I do if my work computer gets stolen?",
+      "rewrite_method": "none",
+      "latency_ms": 1337.8,
+      "top_documents": [
+        "IT_Security_Policy.pdf",
+        "IT_Security_Policy.pdf",
+        "IT_Security_Policy.pdf",
+        "Company_FAQ.md",
+        "Company_FAQ.md"
+      ],
+      "context_chunks": 1,
+      "precision": 0.6,
+      "recall": 1.0,
+      "reciprocal_rank": 1.0,
+      "hit": 1.0
+    },
+    {
+      "configuration": "Hybrid + rerank",
+      "id": "Q12",
+      "type": "semantic",
+      "retrieval_query": "Am I allowed to keep a present from a vendor?",
+      "rewrite_method": "none",
+      "latency_ms": 1466.0,
+      "top_documents": [
+        "Code_of_Conduct.pdf",
+        "IT_Security_Policy.pdf",
+        "Code_of_Conduct.pdf",
+        "IT_Security_Policy.pdf",
+        "Leave_Policy.pdf"
+      ],
+      "context_chunks": 0,
+      "precision": 0.4,
+      "recall": 1.0,
+      "reciprocal_rank": 1.0,
+      "hit": 1.0
+    },
+    {
+      "configuration": "Hybrid + rerank",
+      "id": "Q13",
+      "type": "semantic",
+      "retrieval_query": "What happens during my first week at the company?",
+      "rewrite_method": "none",
+      "latency_ms": 1218.4,
+      "top_documents": [
+        "Employee_Onboarding_Guide.docx",
+        "Employee_Onboarding_Guide.docx",
+        "Employee_Onboarding_Guide.docx",
+        "HR_Handbook.pdf",
+        "HR_Handbook.pdf"
+      ],
+      "context_chunks": 3,
+      "precision": 0.6,
+      "recall": 1.0,
+      "reciprocal_rank": 1.0,
+      "hit": 1.0
+    },
+    {
+      "configuration": "Hybrid + rerank",
+      "id": "Q14",
+      "type": "follow_up",
+      "retrieval_query": "what is the carry-forward policy",
+      "rewrite_method": "llm",
+      "latency_ms": 6087.2,
+      "top_documents": [
+        "Leave_Policy.pdf",
+        "Leave_Policy.pdf",
+        "HR_Handbook.pdf",
+        "Leave_Policy.pdf",
+        "Travel_and_Expense_Policy.pdf"
+      ],
+      "context_chunks": 4,
+      "precision": 0.8,
+      "recall": 1.0,
+      "reciprocal_rank": 1.0,
+      "hit": 1.0
+    },
+    {
+      "configuration": "Hybrid + rerank",
+      "id": "Q15",
+      "type": "follow_up",
+      "retrieval_query": "How many times can I claim LTA?",
+      "rewrite_method": "llm",
+      "latency_ms": 6813.1,
+      "top_documents": [
+        "Employee_Benefits.pdf",
+        "Travel_and_Expense_Policy.pdf",
+        "Employee_Benefits.pdf",
+        "Leave_Policy.pdf",
+        "HR_Handbook.pdf"
+      ],
+      "context_chunks": 2,
+      "precision": 0.4,
+      "recall": 1.0,
+      "reciprocal_rank": 1.0,
+      "hit": 1.0
+    },
+    {
+      "configuration": "Hybrid + rerank",
+      "id": "Q16",
+      "type": "follow_up",
+      "retrieval_query": "Is work-from-home allowance allowed?",
+      "rewrite_method": "llm",
+      "latency_ms": 6529.5,
+      "top_documents": [
+        "Work_From_Home_Policy.pdf",
+        "Work_From_Home_Policy.pdf",
+        "Company_FAQ.md",
+        "HR_Handbook.pdf",
+        "Employee_Benefits.pdf"
+      ],
+      "context_chunks": 3,
+      "precision": 0.4,
+      "recall": 1.0,
+      "reciprocal_rank": 1.0,
+      "hit": 1.0
+    },
+    {
+      "configuration": "Hybrid + rerank",
+      "id": "Q17",
+      "type": "multi_document",
+      "retrieval_query": "Which mandatory trainings must new joiners complete, and how long must passwords be?",
+      "rewrite_method": "none",
+      "latency_ms": 1347.3,
+      "top_documents": [
+        "Employee_Onboarding_Guide.docx",
+        "IT_Security_Policy.pdf",
+        "Leave_Policy.pdf",
+        "Company_FAQ.md",
+        "Employee_Onboarding_Guide.docx"
+      ],
+      "context_chunks": 2,
+      "precision": 0.6,
+      "recall": 1.0,
+      "reciprocal_rank": 1.0,
+      "hit": 1.0
+    },
+    {
+      "configuration": "Hybrid + rerank",
+      "id": "Q18",
+      "type": "multi_document",
+      "retrieval_query": "How long is probation, and when can probationers start using annual leave?",
+      "rewrite_method": "none",
+      "latency_ms": 1384.9,
+      "top_documents": [
+        "Leave_Policy.pdf",
+        "Employee_Onboarding_Guide.docx",
+        "Employee_Benefits.pdf",
+        "Employee_Onboarding_Guide.docx",
+        "HR_Handbook.pdf"
+      ],
+      "context_chunks": 5,
+      "precision": 0.8,
+      "recall": 1.0,
+      "reciprocal_rank": 1.0,
+      "hit": 1.0
+    },
+    {
+      "configuration": "Hybrid + rerank",
+      "id": "Q19",
+      "type": "conflict",
+      "retrieval_query": "How many unused annual leave days can I carry forward?",
+      "rewrite_method": "none",
+      "latency_ms": 1401.9,
+      "top_documents": [
+        "Leave_Policy.pdf",
+        "HR_Handbook.pdf",
+        "Leave_Policy.pdf",
+        "Leave_Policy.pdf",
+        "Leave_Policy.pdf"
+      ],
+      "context_chunks": 5,
+      "precision": 1.0,
+      "recall": 1.0,
+      "reciprocal_rank": 1.0,
+      "hit": 1.0
+    },
+    {
+      "configuration": "Hybrid + rerank",
+      "id": "Q20",
+      "type": "conflict",
+      "retrieval_query": "How many days per week can I work from home?",
+      "rewrite_method": "none",
+      "latency_ms": 1318.2,
+      "top_documents": [
+        "Company_FAQ.md",
+        "Work_From_Home_Policy.pdf",
+        "HR_Handbook.pdf",
+        "Work_From_Home_Policy.pdf",
+        "Leave_Policy.pdf"
+      ],
+      "context_chunks": 5,
+      "precision": 0.6,
+      "recall": 1.0,
+      "reciprocal_rank": 1.0,
+      "hit": 1.0
+    },
+    {
+      "configuration": "Hybrid + rerank",
+      "id": "Q21",
+      "type": "conflict",
+      "retrieval_query": "What is the daily allowance for domestic business travel?",
+      "rewrite_method": "none",
+      "latency_ms": 1313.1,
+      "top_documents": [
+        "Company_FAQ.md",
+        "Travel_and_Expense_Policy.pdf",
+        "Travel_and_Expense_Policy.pdf",
+        "Employee_Benefits.pdf",
+        "Work_From_Home_Policy.pdf"
+      ],
+      "context_chunks": 4,
+      "precision": 0.6,
+      "recall": 1.0,
+      "reciprocal_rank": 1.0,
+      "hit": 1.0
+    },
+    {
+      "configuration": "Hybrid + rerank",
+      "id": "Q22",
+      "type": "unanswerable",
+      "retrieval_query": "Does the company provide free international vacations?",
+      "rewrite_method": "none",
+      "latency_ms": 1405.8,
+      "top_documents": [
+        "Travel_and_Expense_Policy.pdf",
+        "Travel_and_Expense_Policy.pdf",
+        "Employee_Benefits.pdf",
+        "Employee_Benefits.pdf",
+        "Travel_and_Expense_Policy.pdf"
+      ],
+      "context_chunks": 0
+    },
+    {
+      "configuration": "Hybrid + rerank",
+      "id": "Q23",
+      "type": "unanswerable",
+      "retrieval_query": "What is the stock option vesting schedule?",
+      "rewrite_method": "none",
+      "latency_ms": 1271.7,
+      "top_documents": [
+        "Employee_Onboarding_Guide.docx",
+        "Employee_Onboarding_Guide.docx",
+        "Travel_and_Expense_Policy.pdf",
+        "Leave_Policy.pdf",
+        "Leave_Policy.pdf"
+      ],
+      "context_chunks": 0
+    },
+    {
+      "configuration": "Hybrid + rerank",
+      "id": "Q24",
+      "type": "unanswerable",
+      "retrieval_query": "Can I bring my pet dog to the office?",
+      "rewrite_method": "none",
+      "latency_ms": 1219.4,
+      "top_documents": [
+        "Company_FAQ.md",
+        "Work_From_Home_Policy.pdf",
+        "Leave_Policy.pdf",
+        "Employee_Benefits.pdf",
+        "Leave_Policy.pdf"
+      ],
+      "context_chunks": 0
+    },
+    {
+      "configuration": "Hybrid + rerank",
+      "id": "Q25",
+      "type": "unanswerable",
+      "retrieval_query": "What is the dress code for client meetings?",
+      "rewrite_method": "none",
+      "latency_ms": 1414.5,
+      "top_documents": [
+        "HR_Handbook.pdf",
+        "Employee_Onboarding_Guide.docx",
+        "Travel_and_Expense_Policy.pdf",
+        "IT_Security_Policy.pdf",
+        "Code_of_Conduct.pdf"
+      ],
+      "context_chunks": 0
+    }
+  ],
+  "answers": {
+    "status": "completed",
+    "summary": {
+      "answer_correctness": 1.0,
+      "faithfulness": 0.9474,
+      "mean_sentence_support": 1.0,
+      "citation_correctness": 0.8947,
+      "answer_relevance": 0.7909,
+      "unsupported_answer_rate": 0.0,
+      "false_abstention_rate": 0.0952,
+      "mean_latency_ms": 25104.208
+    },
+    "questions": [
+      {
+        "id": "Q01",
+        "type": "direct",
+        "answer": "Eligible full-time employees receive 18 days of annual paid leave per calendar year [1]. Annual leave accrues at 1.5 days for each completed month of service [1]. Employees who join part-way through the year receive a pro-rated entitlement based on the number of complete months remaining in the calendar year [1].",
+        "status": "answered",
+        "abstained": false,
+        "facts_present": true,
+        "grounding_passed": true,
+        "support_ratio": 1.0,
+        "citation_precision": 1.0,
+        "answer_relevance": 0.7617,
+        "cited_documents": [
+          "Leave_Policy.pdf"
+        ],
+        "latency_ms": 48041.5
+      },
+      {
+        "id": "Q02",
+        "type": "direct",
+        "answer": "Employees receive 10 days of sick leave per calendar year [1].",
+        "status": "answered",
+        "abstained": false,
+        "facts_present": true,
+        "grounding_passed": true,
+        "support_ratio": 1.0,
+        "citation_precision": 1.0,
+        "answer_relevance": 0.8361,
+        "cited_documents": [
+          "Leave_Policy.pdf"
+        ],
+        "latency_ms": 37661.3
+      },
+      {
+        "id": "Q03",
+        "type": "direct",
+        "answer": "The referral bonus amount is INR 50,000. [1]",
+        "status": "answered",
+        "abstained": false,
+        "facts_present": true,
+        "grounding_passed": true,
+        "support_ratio": 1.0,
+        "citation_precision": 1.0,
+        "answer_relevance": 0.8522,
+        "cited_documents": [
+          "Company_FAQ.md"
+        ],
+        "latency_ms": 12191.0
+      },
+      {
+        "id": "Q04",
+        "type": "direct",
+        "answer": "All full-time employees are covered from their joining date by a group health insurance family floater of INR 5,00,000 per year covering the employee, spouse and up to two children. Employees may add dependent parents by paying the additional premium through payroll. [1]",
+        "status": "answered",
+        "abstained": false,
+        "facts_present": true,
+        "grounding_passed": true,
+        "support_ratio": 1.0,
+        "citation_precision": 1.0,
+        "answer_relevance": 0.7421,
+        "cited_documents": [
+          "Employee_Benefits.pdf"
+        ],
+        "latency_ms": 17266.3
+      },
+      {
+        "id": "Q05",
+        "type": "keyword",
+        "answer": "[1] LTA eligibility is for confirmed employees in grade E2 and above. Employees on probation are not eligible for LTA. [1]",
+        "status": "answered",
+        "abstained": false,
+        "facts_present": true,
+        "grounding_passed": true,
+        "support_ratio": 1.0,
+        "citation_precision": 1.0,
+        "answer_relevance": 0.8222,
+        "cited_documents": [
+          "Employee_Benefits.pdf"
+        ],
+        "latency_ms": 15261.1
+      },
+      {
+        "id": "Q06",
+        "type": "keyword",
+        "answer": "The SOC hotline extension is 4455. [2][1]",
+        "status": "answered",
+        "abstained": false,
+        "facts_present": true,
+        "grounding_passed": true,
+        "support_ratio": 1.0,
+        "citation_precision": 1.0,
+        "answer_relevance": 0.8338,
+        "cited_documents": [
+          "Company_FAQ.md",
+          "IT_Security_Policy.pdf"
+        ],
+        "latency_ms": 21489.4
+      },
+      {
+        "id": "Q07",
+        "type": "keyword",
+        "answer": "The per diem for international travel is USD 60 per day. [2][1]",
+        "status": "answered",
+        "abstained": false,
+        "facts_present": true,
+        "grounding_passed": true,
+        "support_ratio": 1.0,
+        "citation_precision": 0.5,
+        "answer_relevance": 0.8514,
+        "cited_documents": [
+          "Company_FAQ.md",
+          "Travel_and_Expense_Policy.pdf"
+        ],
+        "latency_ms": 24454.6
+      },
+      {
+        "id": "Q08",
+        "type": "keyword",
+        "answer": "I couldn't find sufficient information about this in the available company documents. Please contact the relevant HR or IT department for clarification.",
+        "status": "insufficient_context",
+        "abstained": true,
+        "facts_present": null,
+        "grounding_passed": true,
+        "support_ratio": 1.0,
+        "citation_precision": null,
+        "answer_relevance": 0.4995,
+        "cited_documents": [],
+        "latency_ms": 8723.4
+      },
+      {
+        "id": "Q09",
+        "type": "semantic",
+        "answer": "Employees receive 18 days of annual paid leave per calendar year [1][2].",
+        "status": "answered",
+        "abstained": false,
+        "facts_present": true,
+        "grounding_passed": true,
+        "support_ratio": 1.0,
+        "citation_precision": 1.0,
+        "answer_relevance": 0.7325,
+        "cited_documents": [
+          "Leave_Policy.pdf"
+        ],
+        "latency_ms": 41488.3
+      },
+      {
+        "id": "Q10",
+        "type": "semantic",
+        "answer": "To get your money back for business costs you paid yourself, you need to submit an expense claim in ExpenseHub within 30 days of the expense date or the end of the trip. You should attach itemised receipts for every expense above INR 500. Claims submitted after 60 days are rejected unless approved by the Finance Controller. Claims are approved by the reporting manager and audited by Finance. Approved claims are paid with the next payroll cycle, normally within 10 working days of approval. [1][2]",
+        "status": "answered",
+        "abstained": false,
+        "facts_present": true,
+        "grounding_passed": true,
+        "support_ratio": 1.0,
+        "citation_precision": 1.0,
+        "answer_relevance": 0.7643,
+        "cited_documents": [
+          "Travel_and_Expense_Policy.pdf"
+        ],
+        "latency_ms": 30371.1
+      },
+      {
+        "id": "Q11",
+        "type": "semantic",
+        "answer": "If your work computer gets stolen, you should report it within 1 hour of discovery. You can report it by emailing security@nexora.example or by calling the Security Operations Centre (SOC) hotline on extension 4455, available 24x7. Do not attempt to investigate or clean the device yourself. Disconnect it from the network if instructed by the SOC and keep it powered on for forensic analysis. [1]",
+        "status": "answered",
+        "abstained": false,
+        "facts_present": true,
+        "grounding_passed": true,
+        "support_ratio": 1.0,
+        "citation_precision": 1.0,
+        "answer_relevance": 0.8246,
+        "cited_documents": [
+          "IT_Security_Policy.pdf"
+        ],
+        "latency_ms": 14614.2
+      },
+      {
+        "id": "Q12",
+        "type": "semantic",
+        "answer": "I couldn't find sufficient information about this in the available company documents. Please contact the relevant HR or IT department for clarification.",
+        "status": "insufficient_context",
+        "abstained": true,
+        "facts_present": null,
+        "grounding_passed": null,
+        "support_ratio": null,
+        "citation_precision": null,
+        "answer_relevance": 0.5802,
+        "cited_documents": [],
+        "latency_ms": 1488.8
+      },
+      {
+        "id": "Q13",
+        "type": "semantic",
+        "answer": "During your first week at Nexora Technologies, you will have the following schedule:\n\n- Day 1: Induction session with HR at 09:30, collection of your laptop and ID card, and NexPortal account activation.\n- Day 2: IT setup - configure multi-factor authentication, VPN and email.\n- Days 3 to 5: Team introductions and meetings with your onboarding buddy.\n\nYour onboarding buddy will help with tools, processes, and introductions, but is not a reporting manager. You will also complete mandatory training modules within 30 days of joining, including Information Security Awareness, Prevention of Sexual Harassment (POSH), and Code of Conduct. The probation period is 6 months, and your manager will set objectives during your first two weeks and complete a confirmation review in the final month of probation. For further assistance, you can contact the HR Helpdesk or the IT Service Desk. [3][2]",
+        "status": "answered",
+        "abstained": false,
+        "facts_present": true,
+        "grounding_passed": true,
+        "support_ratio": 1.0,
+        "citation_precision": 1.0,
+        "answer_relevance": 0.6727,
+        "cited_documents": [
+          "Employee_Onboarding_Guide.docx"
+        ],
+        "latency_ms": 42091.3
+      },
+      {
+        "id": "Q14",
+        "type": "follow_up",
+        "answer": "[1][2] The carry-forward policy for unused annual leave at Nexora Technologies is as follows: Employees can carry forward up to 5 unused annual leave days into the next calendar year. Carried-forward days must be used by 31 March of the following year; any carried-forward days not used by that date lapse automatically and are not paid out. An exception applies to employees whose leave was cancelled by the company due to a documented business need, allowing them to carry forward up to 3 additional days, subject to written approval from the department head, which must be recorded in NexPortal before 31 December.",
+        "status": "answered",
+        "abstained": false,
+        "facts_present": true,
+        "grounding_passed": true,
+        "support_ratio": 1.0,
+        "citation_precision": 1.0,
+        "answer_relevance": 0.6577,
+        "cited_documents": [
+          "Leave_Policy.pdf"
+        ],
+        "latency_ms": 48281.2
+      },
+      {
+        "id": "Q15",
+        "type": "follow_up",
+        "answer": "[L1] Employees on probation are not eligible for LTA. For confirmed employees in grade E2 and above, LTA can be claimed for two journeys in a block of four calendar years.",
+        "status": "answered",
+        "abstained": false,
+        "facts_present": true,
+        "grounding_passed": false,
+        "support_ratio": 1.0,
+        "citation_precision": 0.5,
+        "answer_relevance": 0.6571,
+        "cited_documents": [
+          "Employee_Benefits.pdf",
+          "Travel_and_Expense_Policy.pdf"
+        ],
+        "latency_ms": 29761.8
+      },
+      {
+        "id": "Q16",
+        "type": "follow_up",
+        "answer": "[1] [2] Work from home is allowed, with an internet allowance of INR 1,000 per month for employees approved for hybrid working. [3] For domestic business travel, there is a daily allowance of INR 1,200 per day for meals and incidental expenses. For work-from-home allowance, it is INR 1,000 per month.",
+        "status": "answered",
+        "abstained": false,
+        "facts_present": true,
+        "grounding_passed": true,
+        "support_ratio": 1.0,
+        "citation_precision": 0.5,
+        "answer_relevance": 0.6007,
+        "cited_documents": [
+          "Company_FAQ.md",
+          "Work_From_Home_Policy.pdf"
+        ],
+        "latency_ms": 40537.1
+      },
+      {
+        "id": "Q17",
+        "type": "multi_document",
+        "answer": "New joiners must complete the following mandatory trainings within 30 days of joining: Information Security Awareness, Prevention of Sexual Harassment (POSH), and Code of Conduct. [1] [2]\n\nPasswords must be at least 14 characters long and must not reuse any of the previous 10 passwords. Multi-factor authentication (MFA) is mandatory for email, VPN, NexPortal, and all production systems. [2]",
+        "status": "answered",
+        "abstained": false,
+        "facts_present": true,
+        "grounding_passed": true,
+        "support_ratio": 1.0,
+        "citation_precision": 1.0,
+        "answer_relevance": 0.8706,
+        "cited_documents": [
+          "Employee_Onboarding_Guide.docx",
+          "IT_Security_Policy.pdf"
+        ],
+        "latency_ms": 27974.6
+      },
+      {
+        "id": "Q18",
+        "type": "multi_document",
+        "answer": "[2] [1] The probation period is 6 months. Probationers can start accruing annual leave from their joining date, but they may only apply for it after completing three months of service, except in the case of a documented family emergency approved by the HR Business Partner. [1]",
+        "status": "answered",
+        "abstained": false,
+        "facts_present": true,
+        "grounding_passed": true,
+        "support_ratio": 1.0,
+        "citation_precision": 1.0,
+        "answer_relevance": 0.875,
+        "cited_documents": [
+          "Employee_Onboarding_Guide.docx",
+          "Leave_Policy.pdf"
+        ],
+        "latency_ms": 41071.7
+      },
+      {
+        "id": "Q19",
+        "type": "conflict",
+        "answer": "According to [3], the annual leave carry-forward limit has been reduced from 8 days to 5 days with effect from 1 April 2025. [1] and [2] also mention that employees can carry forward up to 5 unused annual leave days into the next calendar year. Therefore, the maximum number of unused annual leave days you can carry forward is 5 days. [1][3]",
+        "status": "answered",
+        "abstained": false,
+        "facts_present": true,
+        "grounding_passed": true,
+        "support_ratio": 1.0,
+        "citation_precision": 1.0,
+        "answer_relevance": 0.9087,
+        "cited_documents": [
+          "HR_Handbook.pdf",
+          "Leave_Policy.pdf"
+        ],
+        "latency_ms": 35591.2
+      },
+      {
+        "id": "Q20",
+        "type": "conflict",
+        "answer": "According to [2], eligible employees may work from home for up to 2 days per week under the hybrid arrangement. [3] states that the standard working week is Monday to Friday, 40 hours per week, which implies that working from home for up to 2 days per week is within the standard work schedule. Therefore, under the hybrid working model, you can work from home up to 2 days per week.",
+        "status": "answered",
+        "abstained": false,
+        "facts_present": true,
+        "grounding_passed": true,
+        "support_ratio": 1.0,
+        "citation_precision": 0.5,
+        "answer_relevance": 0.8518,
+        "cited_documents": [
+          "HR_Handbook.pdf",
+          "Work_From_Home_Policy.pdf"
+        ],
+        "latency_ms": 49381.8
+      },
+      {
+        "id": "Q21",
+        "type": "conflict",
+        "answer": "The daily allowance for domestic business travel is INR 1,500 per day. [2] This amount was effective from 1 July 2025, replacing the previous amount of INR 1,200 per day. [3]",
+        "status": "answered",
+        "abstained": false,
+        "facts_present": true,
+        "grounding_passed": true,
+        "support_ratio": 1.0,
+        "citation_precision": 1.0,
+        "answer_relevance": 0.9118,
+        "cited_documents": [
+          "Travel_and_Expense_Policy.pdf"
+        ],
+        "latency_ms": 34151.9
+      },
+      {
+        "id": "Q22",
+        "type": "unanswerable",
+        "answer": "I couldn't find sufficient information about this in the available company documents. Please contact the relevant HR or IT department for clarification.",
+        "status": "insufficient_context",
+        "abstained": true,
+        "facts_present": null,
+        "grounding_passed": null,
+        "support_ratio": null,
+        "citation_precision": null,
+        "answer_relevance": 0.5857,
+        "cited_documents": [],
+        "latency_ms": 1488.9
+      },
+      {
+        "id": "Q23",
+        "type": "unanswerable",
+        "answer": "I couldn't find sufficient information about this in the available company documents. Please contact the relevant HR or IT department for clarification.",
+        "status": "insufficient_context",
+        "abstained": true,
+        "facts_present": null,
+        "grounding_passed": null,
+        "support_ratio": null,
+        "citation_precision": null,
+        "answer_relevance": 0.5605,
+        "cited_documents": [],
+        "latency_ms": 1320.9
+      },
+      {
+        "id": "Q24",
+        "type": "unanswerable",
+        "answer": "I couldn't find sufficient information about this in the available company documents. Please contact the relevant HR or IT department for clarification.",
+        "status": "insufficient_context",
+        "abstained": true,
+        "facts_present": null,
+        "grounding_passed": null,
+        "support_ratio": null,
+        "citation_precision": null,
+        "answer_relevance": 0.524,
+        "cited_documents": [],
+        "latency_ms": 1455.5
+      },
+      {
+        "id": "Q25",
+        "type": "unanswerable",
+        "answer": "I couldn't find sufficient information about this in the available company documents. Please contact the relevant HR or IT department for clarification.",
+        "status": "insufficient_context",
+        "abstained": true,
+        "facts_present": null,
+        "grounding_passed": null,
+        "support_ratio": null,
+        "citation_precision": null,
+        "answer_relevance": 0.5402,
+        "cited_documents": [],
+        "latency_ms": 1446.3
+      }
+    ]
+  }
+}

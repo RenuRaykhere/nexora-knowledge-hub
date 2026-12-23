@@ -1,0 +1,24 @@
+{
+  "folders": {
+    "HR": {"department": "Human Resources", "access_level": "employee"},
+    "Finance": {"department": "Finance", "access_level": "employee"},
+    "IT": {"department": "Information Technology", "access_level": "employee"},
+    "Compliance": {"department": "Legal & Compliance", "access_level": "employee"},
+    "General": {"department": "Corporate", "access_level": "employee"},
+    "Restricted": {"department": "Executive Office", "access_level": "admin"}
+  },
+  "categories": {
+    "leave": "Leave & Attendance",
+    "handbook": "HR Policy",
+    "benefit": "Employee Benefits",
+    "travel": "Travel & Expense",
+    "expense": "Travel & Expense",
+    "security": "IT Security",
+    "work_from_home": "Work From Home",
+    "remote": "Work From Home",
+    "conduct": "Code of Conduct",
+    "onboarding": "Onboarding",
+    "faq": "FAQ"
+  },
+  "default_access_level": "employee"
+}

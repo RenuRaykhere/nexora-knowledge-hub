@@ -1,0 +1,178 @@
+:root {
+  --nx-navy: #0F1B3D;
+  --nx-text: #1F2A44;
+  --nx-muted: #6B7489;
+  --nx-blue: #2563EB;
+  --nx-blue-soft: #EEF3FF;
+  --nx-border: #E6E8EE;
+  --nx-surface: #F7F8FA;
+  --nx-user-bubble: #F1F3F7;
+  --nx-radius: 14px;
+}
+
+html, body, [class*="css"], .stMarkdown, button, input, textarea {
+  font-family: "Inter", "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+/* Chrome: hide Streamlit header/footer, keep a calm canvas */
+header[data-testid="stHeader"] { background: transparent; height: 0; }
+#MainMenu, footer, [data-testid="stDecoration"], [data-testid="stStatusWidget"] { display: none !important; }
+
+.block-container {
+  max-width: 860px;
+  padding-top: 2.2rem;
+  padding-bottom: 7rem;
+}
+
+/* ---------- Sidebar ---------- */
+section[data-testid="stSidebar"] {
+  background: var(--nx-surface);
+  border-right: 1px solid var(--nx-border);
+}
+section[data-testid="stSidebar"] .block-container { padding-top: 1rem; }
+section[data-testid="stSidebar"] hr { margin: .6rem 0; border-color: var(--nx-border); }
+
+.nx-brand { display: flex; align-items: center; gap: .6rem; padding: .2rem .2rem .8rem; }
+.nx-brand-mark {
+  width: 32px; height: 32px; border-radius: 9px; background: var(--nx-navy); color: #fff;
+  display: grid; place-items: center; font-weight: 700; font-size: 15px; letter-spacing: -.02em;
+}
+.nx-brand-name { font-weight: 650; color: var(--nx-navy); font-size: 15px; line-height: 1.1; }
+.nx-brand-sub { color: var(--nx-muted); font-size: 11.5px; }
+
+.nx-section-label {
+  color: var(--nx-muted); font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: .06em;
+  margin: .9rem .2rem .3rem;
+}
+
+section[data-testid="stSidebar"] .stButton > button {
+  width: 100%; justify-content: flex-start; text-align: left; border: 1px solid transparent; background: transparent;
+  color: var(--nx-text); border-radius: 10px; padding: .38rem .6rem; font-size: 13.5px; font-weight: 450;
+  min-height: 0; box-shadow: none;
+}
+section[data-testid="stSidebar"] .stButton > button p {
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 13.5px;
+}
+section[data-testid="stSidebar"] .stButton > button:hover { background: #ECEFF5; border-color: transparent; color: var(--nx-navy); }
+section[data-testid="stSidebar"] .stButton > button[kind="primary"] {
+  background: #fff; border: 1px solid var(--nx-border); color: var(--nx-navy); font-weight: 600;
+  box-shadow: 0 1px 2px rgba(15, 27, 61, .05);
+}
+section[data-testid="stSidebar"] .stButton > button[kind="primary"]:hover { border-color: #CBD3E1; }
+section[data-testid="stSidebar"] .nx-active + div .stButton > button,
+section[data-testid="stSidebar"] .stButton > button[kind="tertiary"] { background: #E4E9F2; color: var(--nx-navy); font-weight: 550; }
+
+section[data-testid="stSidebar"] [data-testid="stPageLink"] a {
+  border-radius: 10px; padding: .3rem .55rem; color: var(--nx-text);
+}
+section[data-testid="stSidebar"] [data-testid="stPageLink"] a:hover { background: #ECEFF5; }
+
+.nx-status { display: flex; align-items: center; gap: .45rem; font-size: 12.5px; color: var(--nx-text); margin: .15rem .2rem; }
+.nx-dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; flex: none; }
+.nx-dot.ok { background: #16A34A; } .nx-dot.warn { background: #F59E0B; } .nx-dot.err { background: #DC2626; }
+
+.nx-user { display: flex; align-items: center; gap: .55rem; padding: .3rem .2rem; }
+.nx-avatar {
+  width: 30px; height: 30px; border-radius: 50%; background: var(--nx-blue-soft); color: var(--nx-blue);
+  display: grid; place-items: center; font-weight: 700; font-size: 13px;
+}
+.nx-user-name { font-size: 13px; font-weight: 600; color: var(--nx-navy); line-height: 1.1; }
+.nx-user-role { font-size: 11.5px; color: var(--nx-muted); }
+
+/* ---------- Welcome screen ---------- */
+.nx-hero { margin: 9vh 0 1.6rem; }
+.nx-hero h1 {
+  font-size: 2.5rem; font-weight: 650; letter-spacing: -.035em; line-height: 1.15; margin: 0 0 .25rem; padding: 0;
+  background: linear-gradient(90deg, #1D4ED8 0%, #3B82F6 55%, #0F1B3D 100%);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.nx-hero h2 { font-size: 2.1rem; font-weight: 500; color: #B5BCCB; letter-spacing: -.03em; margin: 0; padding: 0; }
+.nx-hero p { color: var(--nx-muted); margin-top: .8rem; font-size: 15px; }
+
+.st-key-suggestions .stButton > button {
+  width: 100%; height: 100%; min-height: 92px; text-align: left; align-items: flex-start; justify-content: flex-start;
+  background: var(--nx-surface); border: 1px solid var(--nx-border); border-radius: var(--nx-radius);
+  padding: .85rem 1rem; color: var(--nx-text); font-size: 14px; font-weight: 450; box-shadow: none;
+  transition: background .15s ease, border-color .15s ease;
+}
+.st-key-suggestions .stButton > button:hover { background: #EEF2F9; border-color: #D5DCE8; color: var(--nx-navy); }
+.st-key-suggestions .stButton > button p { font-size: 14px; }
+
+/* ---------- Chat messages ---------- */
+[data-testid="stChatMessage"] { background: transparent; padding: .35rem 0; gap: .8rem; }
+[data-testid="stChatMessage"]:has([data-testid="stChatMessageAvatarUser"]) { flex-direction: row-reverse; }
+[data-testid="stChatMessage"]:has([data-testid="stChatMessageAvatarUser"]) [data-testid="stChatMessageAvatarUser"] { display: none; }
+[data-testid="stChatMessage"]:has([data-testid="stChatMessageAvatarUser"]) [data-testid="stChatMessageContent"] {
+  background: var(--nx-user-bubble); border-radius: 20px; padding: .6rem 1.05rem; max-width: 78%;
+  margin-left: auto; flex: 0 1 auto;
+}
+[data-testid="stChatMessage"]:has([data-testid="stChatMessageAvatarUser"]) [data-testid="stChatMessageContent"] p { margin: 0; }
+[data-testid="stChatMessageContent"] { color: var(--nx-text); font-size: 15px; line-height: 1.65; }
+[data-testid="stChatMessageAvatarAssistant"], [data-testid="stChatMessage"] img {
+  border-radius: 50%;
+}
+
+/* Source chips */
+.nx-sources { display: flex; flex-wrap: wrap; gap: .4rem; margin: .55rem 0 .2rem; }
+.nx-chip {
+  display: inline-flex; align-items: center; gap: .35rem; background: #fff; border: 1px solid var(--nx-border);
+  border-radius: 999px; padding: .22rem .65rem .22rem .3rem; font-size: 12.5px; color: var(--nx-text); white-space: nowrap;
+}
+.nx-chip b {
+  background: var(--nx-blue-soft); color: var(--nx-blue); border-radius: 999px; min-width: 20px; height: 20px;
+  display: inline-grid; place-items: center; font-size: 11px; font-weight: 700;
+}
+.nx-chip span { color: var(--nx-muted); }
+
+.nx-badge {
+  display: inline-block; font-size: 11.5px; font-weight: 600; border-radius: 6px; padding: .12rem .45rem; margin-right: .35rem;
+}
+.nx-badge.info { background: var(--nx-blue-soft); color: var(--nx-blue); }
+.nx-badge.warn { background: #FEF3C7; color: #92400E; }
+.nx-badge.muted { background: #F1F3F7; color: var(--nx-muted); }
+.nx-meta { color: var(--nx-muted); font-size: 12px; margin-top: .25rem; }
+
+/* Typing indicator */
+.nx-typing { display: inline-flex; gap: 5px; padding: .5rem 0; align-items: center; color: var(--nx-muted); font-size: 13px; }
+.nx-typing i { width: 7px; height: 7px; border-radius: 50%; background: #9AA4B8; animation: nx-bounce 1.2s infinite ease-in-out; }
+.nx-typing i:nth-child(2) { animation-delay: .15s; } .nx-typing i:nth-child(3) { animation-delay: .3s; }
+.nx-typing em { font-style: normal; margin-left: .45rem; }
+@keyframes nx-bounce { 0%, 80%, 100% { transform: translateY(0); opacity: .45; } 40% { transform: translateY(-4px); opacity: 1; } }
+
+/* Expanders inside answers */
+[data-testid="stChatMessage"] [data-testid="stExpander"] details {
+  border: 1px solid var(--nx-border); border-radius: 12px; background: #fff;
+}
+[data-testid="stChatMessage"] [data-testid="stExpander"] summary p { font-size: 13px; color: var(--nx-muted); }
+
+/* ---------- Composer ---------- */
+[data-testid="stBottom"] > div { background: linear-gradient(180deg, rgba(255,255,255,0) 0%, #fff 30%); }
+[data-testid="stChatInput"] {
+  border-radius: 28px !important; border: 1px solid #DADFE8 !important; background: #fff !important;
+  box-shadow: 0 2px 12px rgba(15, 27, 61, .06); padding: .25rem .4rem;
+}
+[data-testid="stChatInput"]:focus-within { border-color: #B6C4E0 !important; box-shadow: 0 2px 16px rgba(37, 99, 235, .10); }
+[data-testid="stChatInput"] textarea { font-size: 15px; }
+[data-testid="stChatInputSubmitButton"] { background: var(--nx-navy) !important; border-radius: 50% !important; }
+[data-testid="stChatInputSubmitButton"] svg { fill: #fff !important; color: #fff !important; }
+[data-testid="stChatInputSubmitButton"]:disabled { background: #E3E6EC !important; }
+
+.nx-disclaimer { text-align: center; color: var(--nx-muted); font-size: 11.5px; margin-top: -.3rem; }
+
+/* ---------- Generic pages ---------- */
+.nx-page-title { font-size: 1.6rem; font-weight: 650; color: var(--nx-navy); letter-spacing: -.02em; margin: 0; }
+.nx-page-sub { color: var(--nx-muted); margin: .2rem 0 1.2rem; font-size: 14.5px; }
+.nx-card {
+  border: 1px solid var(--nx-border); border-radius: var(--nx-radius); padding: 1rem 1.1rem; background: #fff; height: 100%;
+}
+.nx-card .label { color: var(--nx-muted); font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: .05em; }
+.nx-card .value { color: var(--nx-navy); font-size: 1.5rem; font-weight: 650; margin-top: .2rem; letter-spacing: -.02em; }
+.nx-card .hint { color: var(--nx-muted); font-size: 12.5px; margin-top: .15rem; }
+
+/* ---------- Login ---------- */
+.nx-login-head { text-align: center; margin: 8vh 0 1.4rem; }
+.nx-login-head .nx-brand-mark { width: 46px; height: 46px; font-size: 20px; border-radius: 13px; margin: 0 auto .8rem; }
+.nx-login-head h1 { font-size: 1.55rem; font-weight: 650; color: var(--nx-navy); margin: 0; letter-spacing: -.02em; padding: 0; }
+.nx-login-head p { color: var(--nx-muted); margin: .3rem 0 0; }
+[data-testid="stForm"] { border: 1px solid var(--nx-border); border-radius: 16px; padding: 1.4rem 1.4rem .8rem; background: #fff; }
+.nx-login-foot { text-align: center; color: var(--nx-muted); font-size: 12px; margin-top: 1rem; }
